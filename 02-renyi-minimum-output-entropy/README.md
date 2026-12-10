@@ -34,6 +34,10 @@ S_p^{\min}(\mathcal A\otimes\mathcal M)
 2. **Restricted partners for $1/2<p<1$ (Theorem 1.2).** Assume the two-by-two compression inequality (I2) below at $q=2p$. Then additivity holds for every qubit-to-qubit channel $\mathcal A$ and every partner $\mathcal M$ whose output dimension or Choi rank is at most two. The input dimension of $\mathcal M$ is arbitrary.
 3. **Channels with a pure output (Proposition 2.3).** Any channel with a pure output is strongly additive at every order. Every qubit-to-qubit channel of Choi rank at most two has such an output, giving an unconditional result for this class throughout $1/2<p<1$.
 
+For the **tensor square** alone, Lean also proves a channel-specific criterion. If the reverse inequality holds for triples from the span of the two coefficient matrices of $\mathcal A$, then $S_p^{\min}(\mathcal A\otimes\mathcal A)=2S_p^{\min}(\mathcal A)$. Establishing this for every qubit channel remains open. [Tensor-square criterion](Lean/Renyi/ChannelPencil.lean)
+
+**Entanglement-breaking channels.** Every finite-dimensional measure-and-prepare channel is strongly additive for $0<p<1$, including when each prepared state is mixed. Lean proves this directly for arbitrary positive measurement effects and prepared density matrices. [Measure-and-prepare theorem](Lean/Renyi/MeasurePrepareAdditivity.lean)
+
 If (I2) holds throughout $1<q<2$, additivity holds for every pair of qubit channels exactly at orders $p\in\lbrace 0\rbrace\cup[1/2,\infty]$.
 
 ## How the proofs work
@@ -62,7 +66,7 @@ Section 6 reports numerical tests of Conjecture 5.1 and of tensor-cube additivit
 
 Fang's Theorem 3 supplies the upper comparison for $q\ge2$. King and Nathanson prove the lower comparison for diagonal blocks. Theorem 1.2 states the lower comparison for arbitrary complex two-by-two blocks as hypothesis (I2). [Fang](https://arxiv.org/abs/2609.14621) · [King–Nathanson](https://arxiv.org/abs/math/0312194)
 
-Lean proves strong additivity with arbitrary finite-dimensional partners at $p=0,1/2$, every positive integer order, and $p=\infty$. At other real $p>1$, Lean proves the channel theorem assuming Fang's upper comparison. It also verifies Proposition 2.3 at all orders and the full implication from (I2) to Theorem 1.2. [Theorem index and build commands](Lean/verification.md) · [Proof modules](Lean/Renyi) · [Axiom audit](Lean/RenyiAudit.lean)
+Lean proves Theorem 1.1 for **every qubit-to-qubit channel** and every finite-dimensional partner. The declaration `qubit_strong_additivity_ge_one` takes any real $p\ge1$ and uses the von Neumann entropy at $p=1$. Separate declarations handle $p=0,1/2,\infty$. The pure-output hypothesis appears in Proposition 2.3, which applies in arbitrary dimensions. In Theorem 1.2 the remaining hypothesis is the matrix inequality (I2). [All real orders $p\ge1$](Lean/Renyi/KingCompression.lean) · [Theorem index and build commands](Lean/verification.md) · [Axiom audit](Lean/RenyiAudit.lean)
 
 ## Files
 

@@ -119,6 +119,19 @@ run_cmd do
 #print axioms RenyiChannels.moment_upper_of_pure
 #print axioms RenyiChannels.tensor_additive_of_two_branches
 
+#print axioms Renyi.ChannelPencil.coefficientLower_iff_fixed_pencil
+#print axioms Renyi.ChannelPencil.additive_with_fixed_partner
+#print axioms Renyi.ChannelPencil.tensor_square_of_fixed_pencil
+
+#print axioms Renyi.ClassicalInput.matrix_blocks
+#print axioms Renyi.ClassicalInput.apply_sum
+#print axioms Renyi.ClassicalInput.tensor_apply_diagonal_blocks
+#print axioms Renyi.ClassicalInput.scaled_state
+#print axioms Renyi.ClassicalInput.tensor_output_mixture
+#print axioms Renyi.ClassicalInput.moments_nonempty
+#print axioms Renyi.ClassicalInput.moment_ge_min
+#print axioms Renyi.ClassicalInput.strongly_additive
+
 #print axioms Renyi.CoefficientFrames.sqrt_frame_factorization
 #print axioms Renyi.CoefficientFrames.exists_coefficient_branches
 #print axioms Renyi.CoefficientFrames.Branches.tensor_reduced_output_split
@@ -146,6 +159,8 @@ run_cmd do
 #print axioms Renyi.DimensionCompression.op_le_gramNorm
 #print axioms Renyi.DimensionCompression.dimension_compression
 
+#print axioms Renyi.EntanglementBreaking.frame_lower
+
 #print axioms RenyiBounds.moment_pos
 #print axioms RenyiBounds.moment_prod
 #print axioms RenyiBounds.entropy_prod
@@ -163,12 +178,56 @@ run_cmd do
 #print axioms RenyiBounds.matrix_entropy_le_iff_det_le
 #print axioms RenyiBounds.minimizing_qubit_input_iff
 
+#print axioms Renyi.FangAggregation.ratio_mean_le
+#print axioms Renyi.FangAggregation.sum_gain_le
+#print axioms Renyi.FangAggregation.sum_diag_rpow_le
+
+#print axioms Renyi.FangAssemblyCore.mass_biisometry
+#print axioms Renyi.FangAssemblyCore.mass_adjoint
+#print axioms Renyi.FangAssemblyCore.mass_eq_sum_diag_power
+#print axioms Renyi.FangAssemblyCore.norm_square_power
+#print axioms Renyi.FangAssemblyCore.triangle_mass_swap
+#print axioms Renyi.FangAssemblyCore.square_mass_of_decomposition
+#print axioms Renyi.FangAssemblyCore.upper_of_square_mass
+
+#print axioms Renyi.FangCompression.diagonal_upper_mass
+#print axioms Renyi.FangCompression.square_upper
+#print axioms Renyi.FangCompression.rectangular_upper
+#print axioms Renyi.FangCompression.qubit_strong_additivity
+
+#print axioms Renyi.FangIntegral.integrable_kernel
+#print axioms Renyi.FangIntegral.normalization_pos
+#print axioms Renyi.FangIntegral.integral_kernel
+#print axioms Renyi.FangIntegral.moment_nonneg_of_log_nonpos
+
+#print axioms Renyi.FangPinching.gain_weighted_le_of_log_le
+#print axioms Renyi.FangPinching.gain_homogeneous
+#print axioms Renyi.FangPinching.gain_concave
+#print axioms Renyi.FangPinching.gain_mono
+#print axioms Renyi.FangPinching.gain_zero
+#print axioms Renyi.FangPinching.tracePower_gain_le
+#print axioms Renyi.FangPinching.diagonal_gain_bound
+
+#print axioms Renyi.FangScalarMass.scalar_mass_roots
+
+#print axioms Renyi.FangScalarMass.scalar_mass_eigen
+
 #print axioms Renyi.FourthCompression.fourthMass_triangle
 #print axioms Renyi.FourthCompression.schattenFour_triangle_compression
 
 #print axioms Renyi.FourthOrderBridge.gramMass_two
 #print axioms Renyi.FourthOrderBridge.gramNorm_two
 #print axioms Renyi.FourthOrderBridge.upperCompression_two
+
+#print axioms Renyi.EntanglementBreaking.mat_power
+#print axioms Renyi.EntanglementBreaking.gram_trace_switch
+#print axioms Renyi.EntanglementBreaking.rectangular_ALT
+
+#print axioms Renyi.EntanglementBreaking.blocks_power
+#print axioms Renyi.EntanglementBreaking.blocks_nonneg
+#print axioms Renyi.EntanglementBreaking.lifted_gram
+#print axioms Renyi.EntanglementBreaking.lifted_sandwich
+#print axioms Renyi.EntanglementBreaking.block_weighted_trace
 
 #print axioms Renyi.FrameSplitting.exists_unitary_overlap
 #print axioms Renyi.FrameSplitting.branchStack_gram
@@ -267,6 +326,64 @@ run_cmd do
 
 #print axioms Renyi.IntegerCompressionSquare.square_upper
 
+#print axioms Renyi.KingAggregation.norm_gain_domain
+#print axioms Renyi.KingAggregation.norm_gain_le_sum
+
+#print axioms Renyi.KingAlignment.schatten_isometric_sandwich
+#print axioms Renyi.KingAlignment.positive_block_alignment
+
+#print axioms Renyi.KingAssemblyCore.norm_power_of_psd
+#print axioms Renyi.KingAssemblyCore.norm_diag_pow
+#print axioms Renyi.KingAssemblyCore.adjoint_schatten
+#print axioms Renyi.KingAssemblyCore.arbitrary_of_diagonal
+
+#print axioms Renyi.KingCompression.diagonal_lower
+#print axioms Renyi.KingCompression.positive_lower
+#print axioms Renyi.KingCompression.qubit_strong_additivity
+#print axioms Renyi.KingCompression.qubit_strong_additivity_ge_one
+
+#print axioms Renyi.KingTransfer.paired_minor_psd
+#print axioms Renyi.KingTransfer.diagonal_lower
+
+#print axioms Renyi.KingDuality.trace_pair_le_compressed
+#print axioms Renyi.KingDuality.upper_of_positive_lower
+#print axioms Renyi.KingDuality.triangle_of_positive_lower
+#print axioms Renyi.KingDuality.qubit_additive_of_positive_lower
+
+#print axioms Renyi.KingGain.weighted_gain
+#print axioms Renyi.KingGain.gain_antitone
+#print axioms Renyi.KingGain.gain_convex
+
+#print axioms Renyi.KingHadamard.logdet_le_sum
+
+#print axioms Renyi.KingLogarithms.log_diagonal_bound
+#print axioms Renyi.KingLogarithms.log_ratio
+
+#print axioms Renyi.KingNormalization.whitened_schur
+
+#print axioms Renyi.KingPinching.diagonal_logdet_ratio_le
+
+#print axioms Renyi.KingGain.root_info
+#print axioms Renyi.KingGain.symm_psd
+#print axioms Renyi.KingGain.gain_eq_trace
+#print axioms Renyi.KingGain.gain_homogeneous
+#print axioms Renyi.KingGain.gain_zero
+#print axioms Renyi.KingGain.values_nonneg
+#print axioms Renyi.KingGain.values_trace
+#print axioms Renyi.KingGain.values_power
+#print axioms Renyi.KingGain.values_log
+
+#print axioms Renyi.KingRows.row_cauchy
+#print axioms Renyi.KingRows.inverse_sqrt_diagonal
+#print axioms Renyi.KingRows.inverse_sqrt_row_bound
+
+#print axioms Renyi.KingScalar.convex_domain
+#print axioms Renyi.KingScalar.kernel_antitone
+#print axioms Renyi.KingScalar.kernel_convex
+
+#print axioms Renyi.KingTransfer.two_spectrum_moment
+#print axioms Renyi.KingTransfer.diagonal_power_gap_of_log_gap
+
 #print axioms Renyi.KrausMinRank.coeff_injective
 #print axioms Renyi.KrausMinRank.coeffEnd_injective
 #print axioms Renyi.KrausMinRank.qubitEmb_injective
@@ -284,6 +401,17 @@ run_cmd do
 #print axioms Renyi.KrausMinRank.minimum_output_order_zero_additive
 #print axioms Renyi.KrausMinRank.minimumOutputZero_eq_log_rank
 #print axioms Renyi.KrausMinRank.strong_additivity_order_zero
+
+#print axioms Renyi.MeasurePrepare.tensor_rankOne_sum
+#print axioms Renyi.MeasurePrepare.tensor_marginal
+#print axioms Renyi.MeasurePrepare.frame_decomposition
+#print axioms Renyi.MeasurePrepare.strongly_additive_of_frame
+#print axioms Renyi.MeasurePrepare.tensor_apply_congr
+
+#print axioms Renyi.MeasurePrepare.strongly_additive
+#print axioms Renyi.MeasurePrepare.strongly_additive_measure_prepare
+
+#print axioms Renyi.MeasurePrepare.admitsRankOneKraus_of_measure_prepare
 
 #print axioms Renyi.MinRank.exists_kernel_witness
 #print axioms Renyi.MinRank.column_mem
@@ -445,12 +573,31 @@ run_cmd do
 #print axioms Renyi.SmallPartners.additive_with_bounded_partner
 #print axioms Renyi.SmallPartners.additive_through_copies
 
+#print axioms Renyi.SpectrumCrossing.compare
+#print axioms Renyi.SpectrumCrossing.compare_of_nonpos
+
+#print axioms Renyi.SpectrumQuartic.compare
+#print axioms Renyi.SpectrumQuartic.from_half
+#print axioms Renyi.SpectrumQuartic.from_half_of_coefficients
+#print axioms Renyi.SpectrumQuartic.two_qubit
+
+#print axioms Renyi.SpectrumQuartic.shifted_expand
+#print axioms Renyi.SpectrumQuartic.pairs_trace
+#print axioms Renyi.SpectrumQuartic.quadratic_cases
+#print axioms Renyi.SpectrumQuartic.sum_log_eq
+#print axioms Renyi.SpectrumQuartic.sum_log_le
+
 #print axioms Renyi.SplitPlanes.branch_completeness
 #print axioms Renyi.SplitPlanes.first_plane
 #print axioms Renyi.SplitPlanes.second_plane
 #print axioms Renyi.SplitPlanes.branch_determinant
 
 #print axioms Renyi.SquarePadding.rectangular_upper_of_square
+
+#print axioms Renyi.SubunitIntegral.integrable_kernel
+#print axioms Renyi.SubunitIntegral.normalization_pos
+#print axioms Renyi.SubunitIntegral.integral_kernel
+#print axioms Renyi.SubunitIntegral.moment_nonneg_of_log_nonneg
 
 #print axioms Renyi.TraceCompression.block_trace_contractive
 #print axioms Renyi.TraceCompression.traceNorm_triangle_compression
