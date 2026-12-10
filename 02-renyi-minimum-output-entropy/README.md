@@ -8,17 +8,17 @@ Here we ask the corresponding question for the **minimum output Rényi entropy a
 
 For a quantum channel $\mathcal N$ and $0<p<\infty$, $p\ne1$, define
 
-$$
+```math
 S_p^{\min}(\mathcal N)=\min_{\rho}S_p\big(\mathcal N(\rho)\big),\qquad
-S_p(\sigma)=\frac{1}{1-p}\log_2\left(\mathrm{Tr}\,\sigma^p\right).
-$$
+S_p(\sigma)=\frac{1}{1-p}\log_2 \mathrm{Tr}(\sigma^p).
+```
 
 The minimum runs over all input density matrices. The orders $p=0,1,\infty$ give the logarithm of the rank, the von Neumann entropy, and the negative logarithm of the largest eigenvalue, respectively. Product inputs give the upper bound in the following equality. A channel $\mathcal A$ is **strongly additive** at order $p$ if equality holds for every finite-dimensional channel $\mathcal M$.
 
-$$
+```math
 S_p^{\min}(\mathcal A\otimes\mathcal M)
 =S_p^{\min}(\mathcal A)+S_p^{\min}(\mathcal M).
-$$
+```
 
 ## Results
 
@@ -34,7 +34,7 @@ $$
 2. **Restricted partners for $1/2<p<1$ (Theorem 1.2).** Assume the two-by-two compression inequality (I2) below at $q=2p$. Then additivity holds for every qubit-to-qubit channel $\mathcal A$ and every partner $\mathcal M$ whose output dimension or Choi rank is at most two. The input dimension of $\mathcal M$ is arbitrary.
 3. **Channels with a pure output (Proposition 2.3).** Any channel with a pure output is strongly additive at every order. Every qubit-to-qubit channel of Choi rank at most two has such an output, giving an unconditional result for this class throughout $1/2<p<1$.
 
-If (I2) holds throughout $1<q<2$, additivity holds for every pair of qubit channels exactly at orders $p\in\{0\}\cup[1/2,\infty]$.
+If (I2) holds throughout $1<q<2$, additivity holds for every pair of qubit channels exactly at orders $p\in\lbrace 0\rbrace\cup[1/2,\infty]$.
 
 ## How the proofs work
 
@@ -44,12 +44,12 @@ For $p>1$, Fang's upper triangular norm compression at Schatten index $q=2p$ giv
 
 For $1/2<p<1$, a variational argument reduces a violating minimizer to square blocks of size equal to the rank of its middle block. If the middle block has at most two rows or two columns, the remaining case is **(I2)**. For all complex $L,M,N\in\mathbb M_2$, it asks whether
 
-$$
-\left\|\begin{pmatrix} L&0 \\ M&N \end{pmatrix}\right\|_q
+```math
+\left\lVert\begin{pmatrix} L&0 \\ M&N \end{pmatrix}\right\rVert_q
 \ge
-\left\|\begin{pmatrix} \|L\|_q&0 \\ \|M\|_q&\|N\|_q \end{pmatrix}\right\|_q,
+\left\lVert\begin{pmatrix} \lVert L\rVert_q&0 \\ \lVert M\rVert_q&\lVert N\rVert_q \end{pmatrix}\right\rVert_q,
 \qquad q=2p.
-$$
+```
 
 ## Open problems
 
