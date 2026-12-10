@@ -46,6 +46,10 @@ $$
 
 For arbitrary partners, Theorem 5.2 needs the lower comparison only when the three blocks belong to a common two-dimensional matrix space. For tensor powers, square blocks of size $2^{n-1}$ suffice through copy number $n$ (Corollary 5.9). In particular, the tensor-square conclusion uses (I2), and the tensor-cube conclusion follows from a size-four result.
 
+## Lean formalization
+
+The Lean project has a theorem-by-theorem index with links to the mathematical statements, their hypotheses, and the build commands. Lean proves strong additivity at $p=0,1/2,1$ for every qubit-to-qubit channel and every finite-dimensional partner. The three endpoint proofs use minimum output rank, triangular trace-norm compression, and the qubit ensemble entropy bound, respectively. [Lean verification index](Lean/verification.md) · [Theorem audit](Lean/RenyiAudit.lean)
+
 ## Citation
 
 ```bibtex

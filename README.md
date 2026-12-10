@@ -5,7 +5,7 @@ This project studies additivity for finite-dimensional quantum channels. The pap
 | Progress | Work | Results and proofs |
 | --- | --- | --- |
 | 1 | Classical communication over quantum channels: does entanglement help in nature? | [Paper](Manuscript.pdf) · [Results and Lean formalization](#progress-1-classical-communication) |
-| 2 | Additivity of minimum output Rényi entropy for qubit channels | [Results by order and proof status](02-renyi-minimum-output-entropy/README.md) · [Manuscript](02-renyi-minimum-output-entropy/manuscript/qubit_renyi_additivity.pdf) |
+| 2 | Additivity of minimum output Rényi entropy for qubit channels | [Results by order](02-renyi-minimum-output-entropy/README.md) · [Manuscript](02-renyi-minimum-output-entropy/manuscript/qubit_renyi_additivity.pdf) · [Lean verification](02-renyi-minimum-output-entropy/Lean/verification.md) |
 
 ## Progress 1. Classical communication
 
