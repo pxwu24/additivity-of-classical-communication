@@ -111,7 +111,7 @@ The root Mathlib pin overrides the auxiliary library's declared version. The imp
 With Lean's `elan` version manager installed, run from the repository root:
 
 ```sh
-cd Lean
+cd 01-classical-communication/Lean
 lake exe cache get
 ./scripts/check.sh
 ```

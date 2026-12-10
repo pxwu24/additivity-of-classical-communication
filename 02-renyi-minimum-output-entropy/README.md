@@ -1,67 +1,96 @@
 # Additivity of minimum output Rényi entropy for qubit channels
 
-**Progress 2.** How much can an entangled input reduce the output entropy when one channel acts on a single qubit? The first paper in this project studies classical communication. This manuscript studies the minimum output Rényi entropy at every order for a qubit-to-qubit channel paired with a finite-dimensional channel. [Progress 1](../README.md#progress-1-classical-communication) · [Manuscript (PDF)](manuscript/qubit_renyi_additivity.pdf) · [LaTeX source](manuscript/qubit_renyi_additivity.tex)
+**Part 2 of this repository.** Part 1 introduces a Schur-weighted block entropy inequality and uses it to show that entangled inputs do not increase the classical capacity of phase-covariant channels or qubit channels. [Part 1](../01-classical-communication/README.md) · [arXiv:2610.40585](https://arxiv.org/abs/2610.40585)
 
-## Results by order
+Here we ask the corresponding question for the **minimum output Rényi entropy at every order**. One of the two channels is a qubit-to-qubit channel $\mathcal A:\mathbb M_2\to\mathbb M_2$. [Manuscript (PDF)](manuscript/qubit_renyi_additivity.pdf) · [LaTeX source](manuscript/qubit_renyi_additivity.tex) · [Lean verification](Lean/verification.md)
 
-Here a qubit channel has both input and output dimension two. Strong additivity means equality with **every** finite-dimensional partner. The middle column records whether this universal claim holds for every qubit channel.
+## The question
 
-| Rényi order | Qubit channel with any partner | Pairs of qubit channels |
-| --- | --- | --- |
-| $p=0$ | Strongly additive (Theorem 1.1 and Proposition 4.1) | Additive |
-| $0<p<1/2$ | Counterexamples exist | Nonadditivity occurs already for two copies of a qubit channel |
-| $p=1/2$ | Strongly additive (Theorem 1.1) | Additive |
-| $1/2<p<1$ | Open | Additive assuming the two-by-two block inequality (I2) at $q=2p$ (Theorem 1.2) |
-| $1\le p\le\infty$ | Strongly additive (Theorem 1.1) | Additive |
-
-For $1/2<p<1$, Theorem 1.2 under (I2) covers every partner with output dimension two **or** Choi rank at most two. The partner input dimension is arbitrary. One unconditional result in the same range is that a channel with a pure output is strongly additive. In particular, this applies to every qubit-to-qubit channel of Choi rank at most two (Proposition 2.3).
-
-## The quantity
-
-For a channel $\mathcal N$, minimize $S_p(\mathcal N(\rho))$ over input density matrices, using base-two logarithms. For $0<p<\infty$ and $p\ne1$,
+For a quantum channel $\mathcal N$ and $0<p<\infty$, $p\ne1$, define
 
 $$
+S_p^{\min}(\mathcal N)=\min_{\rho}S_p\big(\mathcal N(\rho)\big),\qquad
 S_p(\sigma)=\frac{1}{1-p}\log_2\operatorname{Tr}\sigma^p.
 $$
 
-At $p=0,1,\infty$ use the logarithm of the rank, the von Neumann entropy, and the negative logarithm of the largest eigenvalue, respectively. Product inputs always give the upper bound in the proposed equality
+The minimum runs over all input density matrices. The orders $p=0,1,\infty$ give the logarithm of the rank, the von Neumann entropy, and the negative logarithm of the largest eigenvalue, respectively. Product inputs give the upper bound in the following equality. A channel $\mathcal A$ is **strongly additive** at order $p$ if equality holds for every finite-dimensional channel $\mathcal M$.
 
 $$
 S_p^{\min}(\mathcal A\otimes\mathcal M)
 =S_p^{\min}(\mathcal A)+S_p^{\min}(\mathcal M).
 $$
 
-## Proof and the outstanding base case
+## Results
 
-1. **Triangular reduction (Proposition 3.2).** A pure input has Schmidt rank at most two across the two channel inputs. Splitting the first channel's environment gives two branches. Each has a lower triangular coefficient matrix whose three occupied blocks come from the second channel.
-2. **Strong additivity (Section 4).** At $p>1$ the proof applies Fang's upper norm compression inequality with Schatten index $q=2p$. The endpoints $p=1,\infty$ follow by continuity. Trace-norm duality gives the needed lower comparison at $p=1/2$. The $p=0$ proof uses ranks of matrices in the Stinespring subspace. [Fang, Theorem 3](https://arxiv.org/abs/2609.14621)
-3. **Dimension reduction (Section 5).** At $1<q<2$ a hypothetical violating minimizer compresses to square blocks of size equal to the rank of its middle block. For two-row or two-column shapes this size is at most two. The remaining hypothesis (I2) is
-   $$
-   \left\|\begin{pmatrix}L&0\\M&N\end{pmatrix}\right\|_q
-   \ge
-   \left\|\begin{pmatrix}\|L\|_q&0\\\|M\|_q&\|N\|_q\end{pmatrix}\right\|_q
-   \qquad (L,M,N\in\mathbb M_2).
-   $$
-   The three blocks can be arbitrary complex matrices. King–Nathanson prove the diagonal-block case. A proof for general two-by-two blocks is missing from this version. [King–Nathanson](https://arxiv.org/abs/math/0312194)
+| Order $p$ | Qubit channel with any channel | Two qubit channels |
+| --- | --- | --- |
+| $p=0$ | Strongly additive (Theorem 1.1) | Additive |
+| $0<p<1/2$ | Counterexamples exist | Counterexamples exist already for two copies of a qubit channel |
+| $p=1/2$ | Strongly additive (Theorem 1.1) | Additive |
+| $1/2<p<1$ | Open for general qubit channels | Additive assuming (I2) at $q=2p$ (Theorem 1.2) |
+| $1\le p\le\infty$ | Strongly additive (Theorem 1.1) | Additive |
 
-For arbitrary partners, Theorem 5.2 needs the lower comparison only when the three blocks belong to a common two-dimensional matrix space. For tensor powers, square blocks of size $2^{n-1}$ suffice through copy number $n$ (Corollary 5.9). In particular, the tensor-square conclusion uses (I2), and the tensor-cube conclusion follows from a size-four result.
+1. **Strong additivity (Theorem 1.1).** Every qubit-to-qubit channel is strongly additive at $p=0$, at $p=1/2$, and at every $1\le p\le\infty$.
+2. **Restricted partners for $1/2<p<1$ (Theorem 1.2).** Assume the two-by-two compression inequality (I2) below at $q=2p$. Then additivity holds for every qubit-to-qubit channel $\mathcal A$ and every partner $\mathcal M$ whose output dimension or Choi rank is at most two. The input dimension of $\mathcal M$ is arbitrary.
+3. **Channels with a pure output (Proposition 2.3).** Any channel with a pure output is strongly additive at every order. Every qubit-to-qubit channel of Choi rank at most two has such an output, giving an unconditional result for this class throughout $1/2<p<1$.
 
-## Lean formalization
+If (I2) holds throughout $1<q<2$, additivity holds for every pair of qubit channels exactly at orders $p\in\{0\}\cup[1/2,\infty]$.
 
-Lean proves strong additivity with arbitrary finite-dimensional partners at $p=0,1/2$, every positive integer order, and $p=\infty$. At other real orders $p>1$, Lean proves the channel theorem assuming the upper matrix inequality used in Fang's Theorem 3. The manuscript invokes Fang's proof for this remaining input. [Channel proof](Lean/Renyi/FromCompression.lean) · [Integer orders](Lean/Renyi/IntegerAdditivity.lean)
+## How the proofs work
 
-For $1/2<p<1$, Lean derives the restricted-partner result from (I2) alone. The proof includes existence of a violating minimizer, differentiability at singular matrices, and reduction to the rank of the middle block. It also proves unconditional strong additivity for every qubit channel of Choi rank at most two. [Restricted-partner theorems](Lean/Renyi/RestrictedPartners.lean) · [Full verification index and build instructions](Lean/verification.md)
+**Triangular reduction (Section 3).** A pure input of $\mathcal A\otimes\mathcal M$ has Schmidt rank at most two. Splitting the environment of $\mathcal A$ expresses the output as an average of two states $ZZ^*$. Each $Z$ is lower block triangular, and its three occupied blocks $L,M,N$ are coefficient matrices of $\mathcal M$.
 
-## Citation
+For $p>1$, Fang's upper triangular norm compression at Schatten index $q=2p$ gives the required moment bound. The manuscript obtains $p=1,\infty$ by continuity. At $p=1/2$, trace-norm duality gives the lower comparison at $q=1$. At $p=0$, the proof uses the minimum rank of a matrix in the Stinespring subspace. [Fang, Theorem 3](https://arxiv.org/abs/2609.14621)
+
+For $1/2<p<1$, a variational argument reduces a violating minimizer to square blocks of size equal to the rank of its middle block. If the middle block has at most two rows or two columns, the remaining case is **(I2)**. For all complex $L,M,N\in\mathbb M_2$, it asks whether
+
+$$
+\left\|\begin{pmatrix} L&0 \\ M&N \end{pmatrix}\right\|_q
+\ge
+\left\|\begin{pmatrix} \|L\|_q&0 \\ \|M\|_q&\|N\|_q \end{pmatrix}\right\|_q,
+\qquad q=2p.
+$$
+
+## Open problems
+
+- **Strong additivity for $1/2<p<1$.** By Theorem 5.2 it suffices to prove the reverse norm compression inequality in Conjecture 5.1 for triples of blocks lying in a common two-dimensional matrix space. For a partner of output dimension or Choi rank at most $D$, Proposition 5.8 reduces the problem to square blocks of size $D$.
+- **Tensor powers.** By Corollary 5.9, reverse compression at square size $2^{n-1}$ would give $S_p^{\min}(\mathcal A^{\otimes k})=kS_p^{\min}(\mathcal A)$ through copy number $n$. The first two cases are size two for the tensor square and size four for the tensor cube.
+
+Section 6 reports numerical tests of Conjecture 5.1 and of tensor-cube additivity for random qubit channels. Those tests found no violations.
+
+## Dependencies and Lean verification
+
+Fang's Theorem 3 supplies the upper comparison for $q\ge2$. King and Nathanson prove the lower comparison for diagonal blocks. Theorem 1.2 states the lower comparison for arbitrary complex two-by-two blocks as hypothesis (I2). [Fang](https://arxiv.org/abs/2609.14621) · [King–Nathanson](https://arxiv.org/abs/math/0312194)
+
+Lean proves strong additivity with arbitrary finite-dimensional partners at $p=0,1/2$, every positive integer order, and $p=\infty$. At other real $p>1$, Lean proves the channel theorem assuming Fang's upper comparison. It also verifies Proposition 2.3 at all orders and the full implication from (I2) to Theorem 1.2. [Theorem index and build commands](Lean/verification.md) · [Proof modules](Lean/Renyi) · [Axiom audit](Lean/RenyiAudit.lean)
+
+## Files
+
+| Folder | Contents |
+| --- | --- |
+| [manuscript](manuscript/) | Manuscript PDF and LaTeX source. To rebuild the PDF, run `pdflatex qubit_renyi_additivity.tex` from this folder until the references stabilize. |
+| [Lean](Lean/) | Proofs, dependency versions, build configuration, and axiom audit. |
+
+## How to cite
 
 ```bibtex
 @misc{Wu2026QubitRenyi,
-  author = {Peixue Wu},
-  title = {Additivity of minimum output {R\'enyi} entropy for qubit channels},
-  year = {2026},
+  author       = {Peixue Wu},
+  title        = {Additivity of minimum output {R\'enyi} entropy for qubit channels},
+  year         = {2026},
   howpublished = {\url{https://github.com/pxwu24/additivity-of-classical-communication}},
-  note = {Manuscript, Progress 2}
+  note         = {Manuscript, Part 2}
+}
+
+@misc{Wu2026Classical,
+  author        = {Peixue Wu},
+  title         = {Classical communication over quantum channels: does entanglement help in nature?},
+  year          = {2026},
+  eprint        = {2610.40585},
+  archivePrefix = {arXiv}
 }
 ```
 
-The manuscript records the author's AI-use disclosure. To rebuild the PDF, run `pdflatex qubit_renyi_additivity.tex` in `manuscript/` until the references stabilize.
+## AI usage
+
+The manuscript credits Claude (Anthropic) for assistance with proof checking, numerical checks, and drafting. [Manuscript](manuscript/qubit_renyi_additivity.pdf)

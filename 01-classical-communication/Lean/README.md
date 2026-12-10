@@ -7,12 +7,12 @@ This directory is the complete Lean project accompanying the manuscript. The pub
 From the repository root, run:
 
 ```sh
-cd Lean
+cd 01-classical-communication/Lean
 lake exe cache get
 ./scripts/check.sh
 ```
 
-The check script also works when invoked as `./Lean/scripts/check.sh` from the repository root. It builds the project and audits the transitive axioms of every imported `SchurEntropy` declaration.
+The check script also works when invoked as `./01-classical-communication/Lean/scripts/check.sh` from the repository root. It builds the project and audits the transitive axioms of every imported `SchurEntropy` declaration.
 
 - [Lean Formalization](verification.md): numbered manuscript results, exact theorem scope, and audit details.
 - [Source organization](SchurEntropy/README.md): modules and proof dependencies.
