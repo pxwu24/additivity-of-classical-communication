@@ -87,4 +87,15 @@ theorem coefficient_gram_isUnit_of_no_pure_output {I : Basis} (C : Channel I Qub
   rw [← partner_output_gram, ← hρ]
   exact output_isUnit_of_no_pure_output C hn ρ
 
+/-- Variant for a square coefficient with the same left Gram as the actual
+rectangular Stinespring coefficient of a unit input vector. -/
+theorem coefficient_half_minMoment_sq_le {I : Basis} (C : Channel I Qubit)
+    (v : I.ι → ℂ) (hv : ∑ i, v i * star (v i) = 1)
+    (T : Matrix (Fin 2) (Fin 2) ℂ) (h : T*Tᴴ = coefficient C v * (coefficient C v)ᴴ) :
+    (minMoment (1/2) C)^2 ≤ 1 + 2 * ‖T.det‖ := by
+  obtain ⟨ρ,hρ⟩ := SpectralState.exists_of_density (I := I) (vecMulVec v (star v))
+    (posSemidef_vecMulVec_self_star v) (show (vecMulVec v (star v)).trace = 1 from hv)
+  exact half_minMoment_sq_le_one_add_two_norm_det C ρ T
+    (by rw [hρ, partner_output_gram, h])
+
 end Renyi.HalfQubit

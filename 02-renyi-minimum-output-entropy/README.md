@@ -48,7 +48,9 @@ For arbitrary partners, Theorem 5.2 needs the lower comparison only when the thr
 
 ## Lean formalization
 
-The Lean project has a theorem-by-theorem index with links to the mathematical statements, their hypotheses, and the build commands. Lean proves strong additivity at $p=0,1/2,1$ for every qubit-to-qubit channel and every finite-dimensional partner. The three endpoint proofs use minimum output rank, triangular trace-norm compression, and the qubit ensemble entropy bound, respectively. [Lean verification index](Lean/verification.md) · [Theorem audit](Lean/RenyiAudit.lean)
+Lean proves strong additivity with arbitrary finite-dimensional partners at $p=0,1/2$, every positive integer order, and $p=\infty$. At other real orders $p>1$, Lean proves the channel theorem assuming the upper matrix inequality used in Fang's Theorem 3. The manuscript invokes Fang's proof for this remaining input. [Channel proof](Lean/Renyi/FromCompression.lean) · [Integer orders](Lean/Renyi/IntegerAdditivity.lean)
+
+For $1/2<p<1$, Lean derives the restricted-partner result from (I2) alone. The proof includes existence of a violating minimizer, differentiability at singular matrices, and reduction to the rank of the middle block. It also proves unconditional strong additivity for every qubit channel of Choi rank at most two. [Restricted-partner theorems](Lean/Renyi/RestrictedPartners.lean) · [Full verification index and build instructions](Lean/verification.md)
 
 ## Citation
 

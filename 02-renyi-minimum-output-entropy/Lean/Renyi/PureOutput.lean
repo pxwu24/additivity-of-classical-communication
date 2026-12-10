@@ -288,7 +288,7 @@ private theorem lower_minMoment {I O : Basis} (D : Channel I O) {p : ℝ} (hp : 
     exact σ'.one_le_moment hp.le
   · exact ⟨ρ,σ,h,rfl⟩
 
-private theorem partner_bound_of_normalized {I O : Basis} (D : Channel I O)
+theorem partner_bound_of_normalized {I O : Basis} (D : Channel I O)
     {p k : ℝ} {f : ℝ → ℝ}
     (h : ∀ (ρ : SpectralState I) (σ : SpectralState O),
       D.apply ρ.matrix = σ.matrix → k ≤ f (RenyiBounds.moment p σ.w)) (v : I.ι → ℂ) :
@@ -375,7 +375,7 @@ theorem pure_output_strong_additivity {I O J B : Basis} (C : Channel I O) (D : C
   rw [hzero, zero_add]
   exact minEntropy_tensor_ge_partner C D hp hp'
 
-private theorem bounded_moments {I O : Basis} (C : Channel I O) {p : ℝ} (hp : 1 < p) :
+theorem bounded_moments {I O : Basis} (C : Channel I O) {p : ℝ} (hp : 1 < p) :
     BddAbove {m | AttainsMoment p C m} := by
   refine ⟨1, ?_⟩
   rintro m ⟨ρ,σ,_,rfl⟩
