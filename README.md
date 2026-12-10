@@ -5,7 +5,7 @@ This project studies additivity for finite-dimensional quantum channels. The pap
 | Progress | Work | Results and proofs |
 | --- | --- | --- |
 | 1 | Classical communication over quantum channels: does entanglement help in nature? | [Paper](Manuscript.pdf) · [Results and Lean formalization](#progress-1-classical-communication) |
-| 2 | Additivity of minimum output Rényi entropy for qubit channels | [Results by order](02-renyi-minimum-output-entropy/README.md) · [Manuscript](02-renyi-minimum-output-entropy/manuscript/qubit_renyi_additivity.pdf) · [Lean verification](02-renyi-minimum-output-entropy/Lean/verification.md) |
+| 2 | [Additivity of minimum output Rényi entropy for qubit channels](#progress-2-minimum-output-rényi-entropy) | [Results by order](02-renyi-minimum-output-entropy/README.md) · [Manuscript](02-renyi-minimum-output-entropy/manuscript/qubit_renyi_additivity.pdf) · [Lean verification](02-renyi-minimum-output-entropy/Lean/verification.md) |
 
 ## Progress 1. Classical communication
 
@@ -448,3 +448,9 @@ For the repository, the following BibTeX entry uses a clickable name rather than
   note = {\href{https://github.com/pxwu24/additivity-of-classical-communication}{Github Repository}}
 }
 ```
+
+## Progress 2. Minimum output Rényi entropy
+
+For a qubit-to-qubit channel paired with any finite-dimensional channel, the minimum output Rényi entropy is additive at $p=0$, $p=1/2$, and every $1\le p\le\infty$. For each $0<p<1/2$, nonadditivity already occurs for qubit-to-qubit channels.
+
+For $1/2<p<1$, the manuscript reduces additivity for all pairs of qubit channels to a single reverse Schatten norm inequality for three complex $2\times2$ blocks. The same hypothesis covers a partner of arbitrary input dimension whenever its output dimension or its Choi rank is at most two. Unconditionally, every qubit-to-qubit channel of Choi rank at most two is strongly additive in this interval. [Results by order](02-renyi-minimum-output-entropy/README.md) · [Manuscript](02-renyi-minimum-output-entropy/manuscript/qubit_renyi_additivity.pdf) · [Lean verification](02-renyi-minimum-output-entropy/Lean/verification.md)

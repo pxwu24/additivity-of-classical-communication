@@ -33,6 +33,11 @@ run_cmd do
 
 
 
+#print axioms Renyi.AudenaertReduction.psd_schatten_add
+#print axioms Renyi.AudenaertReduction.upper_of_king
+
+#print axioms Renyi.AudenaertScalar.trPower_entrywise_mono
+
 #print axioms Renyi.BlockAlgebra.homogeneousQuadratic_has_projective_zero
 #print axioms Renyi.BlockAlgebra.det_pencil
 #print axioms Renyi.BlockAlgebra.exists_singular_pencil
@@ -297,6 +302,19 @@ run_cmd do
 #print axioms Renyi.MinRank.order_zero_entropy_additive
 #print axioms Renyi.MinRank.rank_pure_output
 
+#print axioms Renyi.OneLimit.log_moment_deriv_one
+#print axioms Renyi.OneLimit.entropy_tendsto_one_punctured
+#print axioms Renyi.OneLimit.entropy_tendsto_one
+
+#print axioms Renyi.OneSpectralBridge.bundled_apply
+#print axioms Renyi.OneSpectralBridge.bundled_tensor
+#print axioms Renyi.OneSpectralBridge.exists_bundled
+#print axioms Renyi.OneSpectralBridge.vonNeumann_eq_sum
+#print axioms Renyi.OneSpectralBridge.minimum_eq_spectral
+#print axioms Renyi.OneSpectralBridge.minimum_eq
+#print axioms Renyi.OneSpectralBridge.minimum_tensor_ge_partner
+#print axioms Renyi.OneSpectralBridge.pure_output_strong_additivity
+
 #print axioms Renyi.OperatorCompression.block_norm_le
 
 #print axioms RenyiAntinorm.trPower_nonneg
@@ -335,6 +353,22 @@ run_cmd do
 
 #print axioms Renyi.PureOutput.infinity_tensor_ge_partner
 #print axioms Renyi.PureOutput.pure_output_strong_additivity_infinity
+
+#print axioms Renyi.PureOutputOne.state_tendsto_one
+#print axioms Renyi.PureOutputOne.entropy_le_renyi
+#print axioms Renyi.PureOutputOne.minimum_le_renyi
+#print axioms Renyi.PureOutputOne.tendsto_minimum
+#print axioms Renyi.PureOutputOne.minimum_tensor_ge_partner
+#print axioms Renyi.PureOutputOne.pure_output_strong_additivity
+
+#print axioms Renyi.PureOutputZero.coefficient_submatrix
+#print axioms Renyi.PureOutputZero.exists_nonzero_branch
+#print axioms Renyi.PureOutputZero.rank_tensor_ge_partner
+#print axioms Renyi.PureOutputZero.minimumOutputZero_tensor_ge_partner
+#print axioms Renyi.PureOutputZero.rank_kronecker_le
+#print axioms Renyi.PureOutputZero.rank_tensor_le_product
+#print axioms Renyi.PureOutputZero.pure_output_strong_additivity_zero
+#print axioms Renyi.PureOutputZero.spectral_pure_output_additivity_zero
 
 #print axioms Renyi.RankEntropy.tensorPencil_eq_zero_iff
 #print axioms Renyi.RankEntropy.input_min_rank_multiplicative

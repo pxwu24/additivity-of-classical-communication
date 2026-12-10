@@ -312,6 +312,13 @@ X|X|^{q-2}=\kappa_1X+\kappa_0X^{-*},\qquad X^{-*}=\begin{pmatrix}1/a&-b/(ac)\\0&
 Since $\frac{d}{dx}\Tr|X|^q=q\,\mathrm{Re}\Tr\big((X|X|^{q-2})^*\partial_xX\big)$ and $a=x^{1/q}$, we get $u=(X|X|^{q-2})_{11}\,a^{1-q}$, and similarly for $v$ and $w$; this is \eqref{eq:weights}. The slope $\kappa_1$ is positive since $\lambda^p$ is increasing, and the intercept $\kappa_0$ is positive since $\lambda^p$ is strictly concave. By (I1), $g$ is convex, and as it is homogeneous of degree one its tangent plane at $(a^q,b^q,c^q)$ passes through the origin. This is the inequality. At $(1,0,0)$ and $(0,0,1)$ it gives $u\le g(1,0,0)=1$ and $w\le1$, and positivity follows from \eqref{eq:weights}.
 \end{proof}
 
+The exterior weight bounds needed for dimension reduction also have a direct proof.
+The diagonal entry $a^2$ of $XX^*$ lies strictly between $\lambda_-$ and $\lambda_+$, since the off-diagonal entry $ab$ is nonzero. The same holds for the diagonal entry $c^2$ of $X^*X$, whose off-diagonal entry is $bc$. Strict concavity of $t^p$ on this interval gives
+\[
+\kappa_1a^2+\kappa_0<a^{2p},\qquad \kappa_1c^2+\kappa_0<c^{2p}.
+\]
+Dividing by $a^q$ and $c^q$, respectively, in \eqref{eq:weights} yields $u,w<1$. Thus the exterior weight bounds used below are independent of (I1).
+
 \begin{lemma}[Zero blocks]\label{lem:zero}
 If one of $L,M,N$ is zero, then \eqref{eq:block} holds.
 \end{lemma}
