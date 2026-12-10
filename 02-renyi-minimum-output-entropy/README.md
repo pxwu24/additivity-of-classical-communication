@@ -10,7 +10,7 @@ For a quantum channel $\mathcal N$ and $0<p<\infty$, $p\ne1$, define
 
 $$
 S_p^{\min}(\mathcal N)=\min_{\rho}S_p\big(\mathcal N(\rho)\big),\qquad
-S_p(\sigma)=\frac{1}{1-p}\log_2\operatorname{Tr}\sigma^p.
+S_p(\sigma)=\frac{1}{1-p}\log_2\left(\mathrm{Tr}\,\sigma^p\right).
 $$
 
 The minimum runs over all input density matrices. The orders $p=0,1,\infty$ give the logarithm of the rank, the von Neumann entropy, and the negative logarithm of the largest eigenvalue, respectively. Product inputs give the upper bound in the following equality. A channel $\mathcal A$ is **strongly additive** at order $p$ if equality holds for every finite-dimensional channel $\mathcal M$.
