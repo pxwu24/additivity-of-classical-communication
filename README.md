@@ -1,5 +1,14 @@
 # Additivity of classical communication
 
+This project studies additivity for finite-dimensional quantum channels. The papers below address classical communication and the minimum output Rényi entropy.
+
+| Progress | Work | Results and proofs |
+| --- | --- | --- |
+| 1 | Classical communication over quantum channels: does entanglement help in nature? | [Paper](Manuscript.pdf) · [Results and Lean formalization](#progress-1-classical-communication) |
+| 2 | Additivity of minimum output Rényi entropy for qubit channels | [Results by order and proof status](02-renyi-minimum-output-entropy/README.md) · [Manuscript](02-renyi-minimum-output-entropy/manuscript/qubit_renyi_additivity.pdf) |
+
+## Progress 1. Classical communication
+
 This project (**human written, AI-assisted**) focuses on studying when entangling codewords across independent uses of a quantum channel **cannot** increase the rate of classical communication. It accompanies the paper titled **“Classical communication over quantum channels: does entanglement help in nature?”**, [see the manuscript here](Manuscript.pdf).
 
 A central open problem in this direction is to find an integer $`N\ge2`$ such that the classical capacity
@@ -35,7 +44,7 @@ The common tool is the **Schur-weighted block entropy inequality** (Theorem 3.1)
 
 ## Contents
 
-- [Problem statement](#capacity-problem-and-notation)
+- [Problem statement](#classical-capacity-problem)
 - [Entropic criteria for additivity](#entropic-criteria-for-additivity)
 - [Schur-weighted block entropy inequality](#schur-weighted-block-entropy-inequality)
 - [Strong additivity for phase-covariant channels](#strong-additivity-for-phase-covariant-channels)
