@@ -146,6 +146,30 @@ run_cmd do
 
 #print axioms Renyi.CompressionBranchUpper.branch_upper
 
+#print axioms Renyi.DepolarizingChannel.channel_apply
+#print axioms Renyi.DepolarizingChannel.attains_value
+#print axioms Renyi.DepolarizingChannel.minMoment_ge_of_vectors
+#print axioms Renyi.DepolarizingChannel.minima_of_square_lower
+
+#print axioms Renyi.DepolarizingChannel.minimum_moments
+#print axioms Renyi.DepolarizingChannel.square_additivity
+#print axioms Renyi.DepolarizingChannel.channel_square_additivity
+
+#print axioms Renyi.DepolarizingRankTwo.moment_lower
+
+#print axioms Renyi.DepolarizingChannel.pauliChannel_apply
+#print axioms Renyi.DepolarizingChannel.pauliChannel_square_additivity
+
+#print axioms Renyi.DepolarizingPreprocess.square_after_pure_attaining_preprocessing
+#print axioms Renyi.DepolarizingPreprocess.channel_square_after_preprocessing
+
+#print axioms Renyi.DepolarizingRankTwo.det_two_updates
+
+#print axioms Renyi.DepolarizingSquare.spin_output
+#print axioms Renyi.DepolarizingSquare.flip_length
+
+#print axioms Renyi.DepolarizingSquare.pure_moment
+
 #print axioms Renyi.DilationPower.dilation_isHermitian
 #print axioms Renyi.DilationPower.dilation_add_smul
 #print axioms Renyi.DilationPower.cfc_square_dilation
@@ -498,6 +522,17 @@ run_cmd do
 #print axioms Renyi.PureOutputZero.pure_output_strong_additivity_zero
 #print axioms Renyi.PureOutputZero.spectral_pure_output_additivity_zero
 
+#print axioms Renyi.QubitBenchmark.moment_two
+#print axioms Renyi.QubitBenchmark.exists_output
+
+#print axioms Renyi.QubitPhases.normalize
+
+#print axioms Renyi.QubitRotations.coordinate_X
+#print axioms Renyi.QubitRotations.coordinate_Y
+#print axioms Renyi.QubitRotations.balanceX
+#print axioms Renyi.QubitRotations.diagonalizeY
+#print axioms Renyi.QubitRotations.diagonalize
+
 #print axioms Renyi.RankEntropy.tensorPencil_eq_zero_iff
 #print axioms Renyi.RankEntropy.input_min_rank_multiplicative
 #print axioms Renyi.RankEntropy.ensemble_gram
@@ -560,6 +595,8 @@ run_cmd do
 #print axioms Renyi.SchmidtInputs.coefficient_cross_trace
 #print axioms Renyi.SchmidtInputs.tensor_two_term_output
 
+#print axioms Renyi.SchurMoment.schur_lower
+
 #print axioms Renyi.ShapeWitness.lower_iff_mass
 #print axioms Renyi.ShapeWitness.weighted_minimizer
 
@@ -599,6 +636,10 @@ run_cmd do
 #print axioms Renyi.SubunitIntegral.integral_kernel
 #print axioms Renyi.SubunitIntegral.moment_nonneg_of_log_nonneg
 
+#print axioms Renyi.TensorSquareSpectrum.output_bound
+#print axioms Renyi.TensorSquareSpectrum.tensor_square_of_determinants
+#print axioms Renyi.TensorSquareSpectrum.exists_benchmark
+
 #print axioms Renyi.TraceCompression.block_trace_contractive
 #print axioms Renyi.TraceCompression.traceNorm_triangle_compression
 #print axioms Renyi.TraceCompression.traceNorm_rectangular_triangle_compression
@@ -609,6 +650,89 @@ run_cmd do
 #print axioms Renyi.TriangularBranches.Rotations.sandwich
 #print axioms Renyi.TriangularBranches.Rotations.traceNorm_triangle
 #print axioms Renyi.TriangularBranches.Rotations.trace_gram_rpow_triangle
+
+#print axioms Renyi.UnitalAction.channel_action
+#print axioms Renyi.UnitalAction.action_mix
+#print axioms Renyi.UnitalAction.rotate_coeff
+#print axioms Renyi.UnitalAction.rotate_balance
+#print axioms Renyi.UnitalAction.branch_entry
+#print axioms Renyi.UnitalAction.action_phase
+
+#print axioms Renyi.UnitalAdditivity.strong_additivity
+
+#print axioms Renyi.UnitalAxis.axisY
+#print axioms Renyi.UnitalAxis.axisX
+
+#print axioms Renyi.UnitalBranch.H_pos
+#print axioms Renyi.UnitalBranch.H_power
+#print axioms Renyi.UnitalBranch.isometry_moment
+#print axioms Renyi.UnitalBranch.branch_lower
+
+#print axioms Renyi.UnitalForm.cf00_axis
+#print axioms Renyi.UnitalForm.diagonal_coefficients
+#print axioms Renyi.UnitalForm.axis_canonical
+#print axioms Renyi.UnitalForm.cross_bounds
+
+#print axioms Renyi.UnitalForm.canonical
+
+#print axioms Renyi.UnitalForm.cf_star
+#print axioms Renyi.UnitalForm.cf_diag
+#print axioms Renyi.UnitalForm.cf_apply
+#print axioms Renyi.UnitalForm.cf_unit
+#print axioms Renyi.UnitalForm.cf_trace
+#print axioms Renyi.UnitalForm.outGram_psd
+#print axioms Renyi.UnitalForm.inGram_psd
+#print axioms Renyi.UnitalForm.score_outGram
+#print axioms Renyi.UnitalForm.score_inGram
+
+#print axioms Renyi.UnitalCorners.cornerX
+#print axioms Renyi.UnitalCorners.cornerY
+#print axioms Renyi.UnitalCorners.diagonal
+#print axioms Renyi.UnitalCorners.plus_ray
+
+#print axioms Renyi.UnitalForm.max_diagonal
+
+#print axioms Renyi.UnitalAdditivity.of_normal
+
+
+#print axioms Renyi.UnitalGeometry.normal_balanced
+
+#print axioms Renyi.UnitalGeometry.conj_mul
+#print axioms Renyi.UnitalGeometry.conj_one
+#print axioms Renyi.UnitalGeometry.conj_inv
+#print axioms Renyi.UnitalGeometry.conj_herm
+#print axioms Renyi.UnitalGeometry.conj_trace
+#print axioms Renyi.UnitalGeometry.twist
+#print axioms Renyi.UnitalGeometry.normal_mix
+
+#print axioms Renyi.UnitalIsotropic.isotropic
+#print axioms Renyi.UnitalIsotropic.transposeIsotropic
+
+#print axioms Renyi.UnitalIsotropic.covariance
+#print axioms Renyi.UnitalIsotropic.transposed_covariance
+
+#print axioms Renyi.UnitalLower.balanced_lower
+#print axioms Renyi.UnitalLower.additivity_of_balanced
+
+#print axioms Renyi.UnitalForm.exists_max_score
+#print axioms Renyi.UnitalForm.rebase_apply
+#print axioms Renyi.UnitalForm.rebase_unital
+#print axioms Renyi.UnitalForm.rebase_score
+#print axioms Renyi.UnitalForm.rebase_max
+
+#print axioms Renyi.UnitalForm.score_eq
+#print axioms Renyi.UnitalForm.phased_coordinates
+
+#print axioms Renyi.UnitalGeometry.horizontal
+#print axioms Renyi.UnitalGeometry.polygon
+
+#print axioms Renyi.UnitalGeometry.negative
+#print axioms Renyi.UnitalGeometry.negate_u
+#print axioms Renyi.UnitalGeometry.negate_v
+#print axioms Renyi.UnitalGeometry.fraction
+
+#print axioms Renyi.UnitalLower.restore
+#print axioms Renyi.UnitalLower.witness_upper
 
 #print axioms Renyi.Variational.tracePair_ext
 #print axioms Renyi.Variational.stationary_at_minimizer
