@@ -2,7 +2,7 @@
 
 **Part 2 of this repository.** Part 1 introduces a Schur-weighted block entropy inequality and uses it to show that entangled inputs do not increase the classical capacity of phase-covariant channels or qubit channels. [Part 1](../01-classical-communication/README.md) · [arXiv:2610.40585](https://arxiv.org/abs/2610.40585)
 
-Here we ask the corresponding question for the **minimum output Rényi entropy at every order**. One of the two channels is a qubit-to-qubit channel $\mathcal A:\mathbb M_2\to\mathbb M_2$. [Manuscript (PDF)](manuscript/qubit_renyi_additivity.pdf) · [LaTeX source](manuscript/qubit_renyi_additivity.tex) · [Lean verification](Lean/verification.md)
+Here we ask the corresponding question for the **minimum output Rényi entropy at every order**. One of the two channels is a qubit-to-qubit channel $\mathcal A:\mathbb M_2\to\mathbb M_2$. [Manuscript (PDF)](manuscript/qubit_renyi_additivity.pdf) · [LaTeX source](manuscript/qubit_renyi_additivity.tex) · [CMS slides](presentation/classical_capacity_CMS_2026.pdf) · [PowerPoint](presentation/classical_capacity_CMS_2026.pptx) · [Lean verification](Lean/verification.md)
 
 ## The question
 
@@ -22,59 +22,61 @@ S_p^{\min}(\mathcal A\otimes\mathcal M)
 
 ## Results
 
-| Order $p$ | Qubit channel with any channel | Two qubit channels |
+**Theorem 1.1.** For every qubit-to-qubit channel $\mathcal A$ and every finite-dimensional channel $\mathcal M$, the additivity identity holds at $p=0$ and every $1/2\le p\le\infty$. The partner may have arbitrary input dimension, output dimension and Choi rank. The theorem includes nonunital qubit channels without a pure output.
+
+| Rényi order | Qubit channel with an arbitrary partner | Tensor powers of a qubit channel |
 | --- | --- | --- |
-| $p=0$ | Strongly additive (Theorem 1.1) | Additive |
-| $0<p<1/2$ | Counterexamples exist | Counterexamples exist already for two copies of a qubit channel |
-| $p=1/2$ | Strongly additive (Theorem 1.1) | Additive |
-| $1/2<p<1$ | Open for general qubit channels | Additive assuming (I2) at $q=2p$ (Theorem 1.2) |
-| $1\le p\le\infty$ | Strongly additive (Theorem 1.1) | Additive |
+| $p=0$ | Strongly additive | Additive for every number of copies |
+| $0<p<1/2$ | Counterexamples exist | Two copies can violate additivity at each such order |
+| $1/2\le p<1$ | Strongly additive | Additive for every number of copies |
+| $1\le p\le\infty$ | Strongly additive | Additive for every number of copies |
 
-1. **Strong additivity (Theorem 1.1).** Every qubit-to-qubit channel is strongly additive at $p=0$, at $p=1/2$, and at every $1\le p\le\infty$.
-2. **Restricted partners for $1/2<p<1$ (Theorem 1.2).** Assume the two-by-two compression inequality (I2) below at $q=2p$. Then additivity holds for every qubit-to-qubit channel $\mathcal A$ and every partner $\mathcal M$ whose output dimension or Choi rank is at most two. The input dimension of $\mathcal M$ is arbitrary.
-3. **Channels with a pure output (Proposition 2.3).** Any channel with a pure output is strongly additive at every order. Every qubit-to-qubit channel of Choi rank at most two has such an output, giving an unconditional result for this class throughout $1/2<p<1$.
+**Corollary 4.2.** Taking the remaining copies as the partner and iterating gives
 
-For the **tensor square** alone, Lean also proves a channel-specific criterion. If the reverse inequality holds for triples from the span of the two coefficient matrices of $\mathcal A$, then $S_p^{\min}(\mathcal A\otimes\mathcal A)=2S_p^{\min}(\mathcal A)$. Establishing this for every qubit channel remains open. A second test compares spectra directly. Choose a one-copy output $w$ of smallest determinant. Any output $\sigma$ of two uses that satisfies $\det\sigma\le\det(w\otimes w)$ has Rényi entropy at least $2S_p^{\min}(\mathcal A)$ throughout $1/2<p<1$. [Fixed-channel criterion](Lean/Renyi/ChannelPencil.lean) · [Spectral test](Lean/Renyi/TensorSquareSpectrum.lean)
+```math
+S_p^{\min}(\mathcal A^{\otimes n})=n S_p^{\min}(\mathcal A),
+\qquad n\ge 1,\quad p\in\{0\}\cup[1/2,\infty].
+```
+
+The manuscript records the existence of counterexamples below one half without giving their construction. Individual channels can still be strongly additive in that interval. For example, Proposition 2.3 proves strong additivity at every order for any channel with a pure output.
+
+## Triangular Schatten norm compression
+
+**Theorem 1.2.** Let $1\le q\le 2$. For any compatible rectangular complex matrices $L,M,N$,
+
+```math
+\left\lVert\begin{pmatrix} L & 0 \\ M & N \end{pmatrix}\right\rVert_q
+\ge
+\left\lVert\begin{pmatrix} \lVert L\rVert_q & 0 \\ \lVert M\rVert_q & \lVert N\rVert_q \end{pmatrix}\right\rVert_q .
+```
+
+The constant is sharp for every triple of norms. Proposition 11.1 characterizes equality for $1<q<2$ when all three blocks are nonzero. This proves the triangular case of [Audenaert’s Conjecture 1](https://arxiv.org/abs/math/0702186). The general conjecture allows all four blocks to be nonzero.
+
+**Why joint convexity suffices.** Pad with zeros, diagonalize $M$ by a singular value decomposition and make the two outer blocks positive by polar decomposition. Set $R=L^q$ and $T=N^q$. For fixed $M$, Theorem 5.1 proves joint convexity of
+
+```math
+\Phi_M(R,T)=\mathrm{Tr}\left|\begin{pmatrix}R^{1/q}&0\\M&T^{1/q}\end{pmatrix}\right|^q
+\qquad (1<q<2).
+```
+
+Averaging simultaneous conjugations by diagonal sign matrices removes the off-diagonal entries of $R$ and $T$ while preserving their traces. Joint convexity bounds the original moment below by this diagonal one. Applying the scalar case through its homogeneous perspective then combines the diagonal contributions. Sections 6–10 prove the convexity theorem.
+
+**How it applies to channels.** A pure input has Schmidt rank at most two across the qubit and its partner. Section 3 writes the output as an average of two states $ZZ^*$ with triangular coefficient matrices $Z$. The identity $\mathrm{Tr}[(ZZ^*)^p]=\lVert Z\rVert_{2p}^{2p}$ explains the index $q=2p$. For $1/2\le p<1$, the lower comparison gives the required lower bound on the output moment. For $p>1$, [Fang’s upper comparison](https://arxiv.org/abs/2609.14621) gives an upper bound, and the factor $1/(1-p)$ changes sign. Section 4 treats $p=1,\infty$ by continuity and $p=0$ by rank.
+
+## Lean verification
+
+The [theorem index](Lean/verification.md) separates the results proved in Lean from the remaining analytic hypotheses. Lean has unconditional proofs for all qubit channels at $p=0$, $p=1/2$ and $1\le p\le\infty$. For $1/2<p<1$, the [channel proof](Lean/Renyi/JointAdditivity.lean) derives the identity for arbitrary partners from the scalar integral identities and spectral differentiation data in [CompressionInterpolation.lean](Lean/Renyi/CompressionInterpolation.lean). Those analytic inputs are proved in the manuscript and remain to be formalized.
 
 **Unital and entanglement-breaking channels.** At every $0<p<1$, any unital qubit channel $\mathcal A$ is strongly additive with an arbitrary finite-dimensional partner. Unitality means $\mathcal A(I)=I$. Lean proves this using King’s decomposition into phase-damping channels and the reverse Araki–Lieb–Thirring inequality. Every finite-dimensional measure-and-prepare channel is strongly additive for $0<p<1$, including when each prepared state is mixed. [Unital qubit theorem](Lean/Renyi/UnitalAdditivity.lean) · [Measure-and-prepare theorem](Lean/Renyi/MeasurePrepareAdditivity.lean) · [King, Lemma 4](https://arxiv.org/abs/quant-ph/0103156)
 
 For a qubit depolarizing channel $D_\lambda(\rho)=\lambda\rho+(1-\lambda)I/2$, Lean also proves tensor-square additivity at every $0<p<1$ throughout its full parameter range $-1/3\le\lambda\le1$. [Depolarizing tensor square](Lean/Renyi/DepolarizingPauli.lean) · [Preprocessed channels](Lean/Renyi/DepolarizingPreprocess.lean)
-
-If (I2) holds throughout $1<q<2$, additivity holds for every pair of qubit channels exactly at orders $p\in\lbrace 0\rbrace\cup[1/2,\infty]$.
-
-## How the proofs work
-
-**Triangular reduction (Section 3).** A pure input of $\mathcal A\otimes\mathcal M$ has Schmidt rank at most two. Splitting the environment of $\mathcal A$ expresses the output as an average of two states $ZZ^*$. Each $Z$ is lower block triangular, and its three occupied blocks $L,M,N$ are coefficient matrices of $\mathcal M$.
-
-For $p>1$, Fang's upper triangular norm compression at Schatten index $q=2p$ gives the required moment bound. The manuscript obtains $p=1,\infty$ by continuity. At $p=1/2$, trace-norm duality gives the lower comparison at $q=1$. At $p=0$, the proof uses the minimum rank of a matrix in the Stinespring subspace. [Fang, Theorem 3](https://arxiv.org/abs/2609.14621)
-
-For $1/2<p<1$, a variational argument reduces a violating minimizer to square blocks of size equal to the rank of its middle block. If the middle block has at most two rows or two columns, the remaining case is **(I2)**. For all complex $L,M,N\in\mathbb M_2$, it asks whether
-
-```math
-\left\lVert\begin{pmatrix} L&0 \\ M&N \end{pmatrix}\right\rVert_q
-\ge
-\left\lVert\begin{pmatrix} \lVert L\rVert_q&0 \\ \lVert M\rVert_q&\lVert N\rVert_q \end{pmatrix}\right\rVert_q,
-\qquad q=2p.
-```
-
-## Open problems
-
-- **Strong additivity for $1/2<p<1$.** By Theorem 5.2 it suffices to prove the reverse norm compression inequality in Conjecture 5.1 for triples of blocks lying in a common two-dimensional matrix space. For a partner of output dimension or Choi rank at most $D$, Proposition 5.8 reduces the problem to square blocks of size $D$.
-- **Tensor powers.** By Corollary 5.9, reverse compression at square size $2^{n-1}$ would give $S_p^{\min}(\mathcal A^{\otimes k})=kS_p^{\min}(\mathcal A)$ through copy number $n$. The first two cases are size two for the tensor square and size four for the tensor cube.
-
-Section 6 reports numerical tests of Conjecture 5.1 and of tensor-cube additivity for random qubit channels. Those tests found no violations.
-
-## Dependencies and Lean verification
-
-Fang's Theorem 3 supplies the upper comparison for $q\ge2$. King and Nathanson prove the lower comparison for diagonal blocks. Theorem 1.2 states the lower comparison for arbitrary complex two-by-two blocks as hypothesis (I2). [Fang](https://arxiv.org/abs/2609.14621) · [King–Nathanson](https://arxiv.org/abs/math/0312194)
-
-Lean proves Theorem 1.1 for **every qubit-to-qubit channel** and every finite-dimensional partner. The declaration `qubit_strong_additivity_ge_one` takes any real $p\ge1$ and uses the von Neumann entropy at $p=1$. Separate declarations handle $p=0,1/2,\infty$. The pure-output hypothesis appears in Proposition 2.3, which applies in arbitrary dimensions. In Theorem 1.2 the remaining hypothesis is the matrix inequality (I2). [All real orders $p\ge1$](Lean/Renyi/KingCompression.lean) · [Theorem index and build commands](Lean/verification.md) · [Axiom audit](Lean/RenyiAudit.lean)
 
 ## Files
 
 | Folder | Contents |
 | --- | --- |
 | [manuscript](manuscript/) | Manuscript PDF and LaTeX source. To rebuild the PDF, run `pdflatex qubit_renyi_additivity.tex` from this folder until the references stabilize. |
+| [presentation](presentation/) | CMS 2026 talk in PDF and editable PowerPoint formats. Slides 8–9 summarize the result. |
 | [Lean](Lean/) | Proofs, dependency versions, build configuration, and axiom audit. |
 
 ## How to cite
@@ -99,4 +101,4 @@ Lean proves Theorem 1.1 for **every qubit-to-qubit channel** and every finite-di
 
 ## AI usage
 
-The manuscript credits Claude (Anthropic) for assistance with proof checking, numerical checks, and drafting. [Manuscript](manuscript/qubit_renyi_additivity.pdf)
+The [manuscript](manuscript/qubit_renyi_additivity.pdf) describes the contributions of Claude (Anthropic) and ChatGPT (OpenAI) to drafting, proof development and checking.

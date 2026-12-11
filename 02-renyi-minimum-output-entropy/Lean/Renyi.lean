@@ -12,6 +12,9 @@ import Renyi.CoefficientFrames
 import Renyi.CoefficientMoments
 import Renyi.CompressionBranchLower
 import Renyi.CompressionBranchUpper
+import Renyi.CompressionContinuity
+import Renyi.CompressionHessian
+import Renyi.CompressionInterpolation
 import Renyi.DepolarizingChannel
 import Renyi.DepolarizingMinimum
 import Renyi.DepolarizingMoment
@@ -20,6 +23,7 @@ import Renyi.DepolarizingPreprocess
 import Renyi.DepolarizingRankTwo
 import Renyi.DepolarizingSpin
 import Renyi.DepolarizingSquare
+import Renyi.DiagonalMoments
 import Renyi.DilationPower
 import Renyi.DimensionCompression
 import Renyi.EntanglementBreaking
@@ -53,6 +57,9 @@ import Renyi.InfinityEndpoint
 import Renyi.IntegerAdditivity
 import Renyi.IntegerCompression
 import Renyi.IntegerCompressionSquare
+import Renyi.JointAdditivity
+import Renyi.KernelContraction
+import Renyi.KernelToCost
 import Renyi.KingAggregation
 import Renyi.KingAlignment
 import Renyi.KingAssemblyCore
@@ -76,6 +83,7 @@ import Renyi.MinRank
 import Renyi.OneLimit
 import Renyi.OneSpectralBridge
 import Renyi.OperatorCompression
+import Renyi.OuterPinching
 import Renyi.PositiveAntinorm
 import Renyi.PureOutput
 import Renyi.PureOutputEndpoint
@@ -89,6 +97,8 @@ import Renyi.RankReduction
 import Renyi.RatioMinimum
 import Renyi.RatioScale
 import Renyi.RestrictedPartners
+import Renyi.ScalarPerspective
+import Renyi.ScalarRegularity
 import Renyi.ScalarSupport
 import Renyi.ScalarTriangle
 import Renyi.ScalarWeightBounds
@@ -97,6 +107,7 @@ import Renyi.SchattenDifferential
 import Renyi.SchmidtInputs
 import Renyi.SchurMoment
 import Renyi.ShapeWitness
+import Renyi.Sharpness
 import Renyi.SmallEnvironment
 import Renyi.SmallPartners
 import Renyi.SpectrumCrossing
@@ -104,10 +115,15 @@ import Renyi.SpectrumQuartic
 import Renyi.SpectrumQuarticCore
 import Renyi.SplitPlanes
 import Renyi.SquarePadding
+import Renyi.StieltjesKernel
 import Renyi.SubunitIntegral
 import Renyi.TensorSquareSpectrum
 import Renyi.TraceCompression
 import Renyi.TriangularBranches
+import Renyi.TriangularCompression
+import Renyi.TriangularHessian
+import Renyi.TriangularNormalForm
+import Renyi.TwoCompressions
 import Renyi.UnitalAction
 import Renyi.UnitalAdditivity
 import Renyi.UnitalAxis

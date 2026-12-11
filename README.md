@@ -13,4 +13,10 @@ At $p=1$, Rényi entropy is von Neumann entropy. Shor proved that additivity of 
 
 For qubit channels the projects share a proof at $p=1$. Project 1 uses an entropy bound for ensembles to establish strong Holevo additivity for qubit-to-qubit and phase-covariant channels. For a qubit-to-qubit channel, bounding each ensemble average below by the corresponding minimum output entropy gives the $p=1$ result of Project 2. [Order-one proof in Lean](02-renyi-minimum-output-entropy/Lean/Renyi/VonNeumann.lean)
 
-Project 2 proves strong additivity for every qubit-to-qubit channel at $p=0$, $p=1/2$, and $1\le p\le\infty$. For $1/2<p<1$, strong additivity for an arbitrary nonunital qubit channel remains open. The best we know is **two-copy additivity** for an arbitrary nonunital qubit channel. For $0<p<1/2$, qubit counterexamples already exist. [Results by order](02-renyi-minimum-output-entropy/README.md#results) · [Lean theorem for every real $p\ge1$](02-renyi-minimum-output-entropy/Lean/Renyi/KingCompression.lean)
+Project 2 proves **strong additivity for every qubit-to-qubit channel** at $p=0$ and every $1/2\le p\le\infty$. The key result for $1/2<p<1$ is triangular Schatten norm compression at $q=2p$. It works for rectangular blocks of any size, so the partner can be any finite-dimensional channel. For each $0<p<1/2$, additivity can fail already for two copies of a qubit channel.
+
+[Results by order](02-renyi-minimum-output-entropy/README.md#results) · [Manuscript with the triangular compression proof](02-renyi-minimum-output-entropy/manuscript/qubit_renyi_additivity.pdf) · [Lean proof and remaining analytic hypotheses](02-renyi-minimum-output-entropy/Lean/verification.md#intermediate-orders)
+
+## CMS 2026 presentation
+
+The [slides (PDF)](02-renyi-minimum-output-entropy/presentation/classical_capacity_CMS_2026.pdf) and [editable PowerPoint](02-renyi-minimum-output-entropy/presentation/classical_capacity_CMS_2026.pptx) cover both projects. Slides 8–9 give the Rényi threshold and the two block inequalities.

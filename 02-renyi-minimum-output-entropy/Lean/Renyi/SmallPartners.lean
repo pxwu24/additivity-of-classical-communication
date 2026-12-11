@@ -3,7 +3,7 @@ import Renyi.BoundedCompression
 import Mathlib.Data.Matrix.Basis
 
 /-! Bounded output or environment dimensions and tensor powers. The analytic
-weighted-minimizer step of Section 5 is explicit in these statements. -/
+weighted-minimizer step is explicit in these statements. -/
 noncomputable section
 namespace Renyi.SmallPartners
 open Matrix RenyiChannels Renyi.HalfOrder Renyi.BoundedCompression Renyi.FromCompression

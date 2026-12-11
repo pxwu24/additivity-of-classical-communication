@@ -21,7 +21,17 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\tri}[3]{\begin{pmatrix}#1&0\\#2&#3\end{pmatrix}}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\TT}{\mathcal T}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -39,14 +49,14 @@
 \newcommand{\ran}{\operatorname{ran}}
 
 \title{Additivity of minimum output R\'enyi entropy\\ for qubit channels}
-\author{Peixue Wu\thanks{Department of Mathematics and Institute for Quantum and Information Sciences, Syracuse University. Email: \texttt{wpeixue@syr.edu}  This paper is drafted by Claude Opus 5.5, with a guideline provided by the human author}}
+\author{Peixue Wu\thanks{Department of Mathematics and Institute for Quantum and Information Sciences, Syracuse University. Email \texttt{wpeixue@syr.edu}. See the AI usage statement at the end of the paper.}}
 \date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The minimum output R\'enyi-$p$ entropy of quantum channels is not additive in general, for every order $p\ge0$, but most known counterexamples are large. We study the smallest nontrivial case, in which one of the two channels is a qubit channel $\cA:\M_2\to\M_2$. We show that every qubit channel is strongly additive at $p=0$, at $p=1/2$ and at every $p\ge1$: for every channel $\cM$, the minimum output R\'enyi-$p$ entropy of $\cA\otimes\cM$ is the sum of those of $\cA$ and $\cM$. For $1/2<p<1$ we reduce additivity with a second channel of qubit output or Choi rank at most two to reverse triangular Schatten norm compression for three $2\times2$ blocks. This finite-dimensional hypothesis remains to be proved. For every $0<p<1/2$, additivity already fails for two copies of a qubit channel. The proofs reduce additivity to norm compression inequalities for triangular block matrices. Strong additivity for $1/2<p<1$ would follow from a R\'enyi version of the block entropy inequality of our previous work.
+Let $\cA:\M_2\to\M_2$ be a qubit channel and $\cM$ any finite-dimensional quantum channel. We prove that the minimum output R\'enyi-$p$ entropy of $\cA\otimes\cM$ equals the sum of the two minimum output entropies for $p=0$ and every $1/2\le p\le\infty$. The threshold is sharp because for every $0<p<1/2$ there are qubit channels for which additivity fails already at two copies. The key estimate for $1/2<p<1$ is a triangular Schatten norm inequality at $q=2p$. Replacing each block by its Schatten $q$-norm can only decrease the norm of a triangular block matrix for $1\le q\le2$. We prove this for arbitrary compatible complex blocks through joint convexity in the $q$-powers of the two positive outer blocks. For $1<q<2$ we also characterize equality when all three blocks are nonzero.
 \end{abstract}
 
 \tableofcontents
@@ -64,7 +74,7 @@ where the minimum runs over all input states, logarithms are to base two, and $S
 \end{equation}
 For $p>1$ this is the multiplicativity of the maximal output $p$-norm \cite{AHW00}, and at $p=1$ Shor proved equivalence between the universal additivity conjectures for minimum output entropy and Holevo capacity \cite{Shor04}. We call a channel $\cA$ \emph{strongly additive} at order $p$ if \eqref{eq:additivity} holds for $\cN_1=\cA$ and every channel $\cN_2$.
 
-It is now known that additivity fails in general, for every $p\ge0$ \cite{WH02,HW08,CHLMW08,Has09,LLW26}, and explicit constructions are available \cite{GHP10,DL25,SG26,CLW26,ZCW26}. Most of these counterexamples are large; small ones are known for orders close to $0$ \cite{CHLMW08} and for orders $p>4.79$ \cite{WH02}. In our previous work \cite{Wu26} we introduced a Schur-weighted block entropy inequality and used it to show that entanglement does not help classical communication over phase-covariant channels; the same method recovers this statement for all qubit channels, and in particular qubit channels are strongly additive at $p=1$. In this paper we ask the same question for every order $p\ge0$, in the smallest nontrivial case, where one of the two channels is a qubit channel $\cA:\M_2\to\M_2$. Our results are summarized in Table~\ref{tab:summary}.
+It is now known that additivity fails in general, for every $p\ge0$ \cite{WH02,HW08,CHLMW08,Has09,LLW26}, and explicit constructions are available \cite{GHP10,DL25,SG26,CLW26,ZCW26}. Most of these counterexamples are large. Small ones are known for orders close to $0$ \cite{CHLMW08} and for orders $p>4.79$ \cite{WH02}. In our previous work \cite{Wu26} we introduced a Schur-weighted block entropy inequality and used it to show that entanglement does not help classical communication over phase-covariant channels. The same method recovers this statement for all qubit channels, and in particular qubit channels are strongly additive at $p=1$. In this paper we ask the same question for every order $p\ge0$, in the smallest nontrivial case, where one of the two channels is a qubit channel $\cA:\M_2\to\M_2$. Our results are summarized in Table~\ref{tab:summary}.
 
 \begin{table}[ht]
 \centering
@@ -76,7 +86,7 @@ Order & Qubit channel $\otimes$ any channel & Two qubit channels\\
 $p=0$ & additive (Theorem~\ref{thm:strong}) & additive\\
 $0<p<1/2$ & counterexamples exist & counterexamples for two copies\\
 $p=1/2$ & additive (Theorem~\ref{thm:strong}) & additive\\
-$1/2<p<1$ & open & conditional on (I2), Theorem~\ref{thm:pairs}\\
+$1/2<p<1$ & additive (Theorem~\ref{thm:strong}) & additive\\
 $p\ge1$ & additive (Theorem~\ref{thm:strong}) & additive\\
 \bottomrule
 \end{tabular}
@@ -84,41 +94,41 @@ $p\ge1$ & additive (Theorem~\ref{thm:strong}) & additive\\
 \label{tab:summary}
 \end{table}
 
-Our first result is strong additivity at three kinds of orders.
 
 \begin{theorem}[Strong additivity]\label{thm:strong}
-Every qubit channel $\cA:\M_2\to\M_2$ is strongly additive at every order $p\in\{0,1/2\}\cup[1,\infty]$.
-\end{theorem}
-
-Before, this was known at $p=1$ \cite{Wu26}, at $p=2$ and $p\ge4$ \cite{KK06}, and for all $p\ge1$ for unital qubit channels \cite{King02} and generalized amplitude damping channels \cite{Fang26}. For $1/2<p<1$, a finite-dimensional compression hypothesis suffices when the second channel is also small.
-
-\begin{theorem}[Pairs of qubit channels under two-by-two compression]\label{thm:pairs}
-Let $1/2<p<1$. Assume that at $q=2p$ inequality \eqref{eq:block} holds for every triangle with $L,M,N\in\M_2$ \textup{(hypothesis (I2) in Section~\ref{sec:between})}. Let $\cA$ be a qubit channel. Then
+For every qubit channel $\cA:\M_2\to\M_2$, every finite-dimensional channel $\cM$ and every $p\in\{0\}\cup[1/2,\infty]$,
 \[
-\Smin{p}(\cA\otimes\cM)=\Smin{p}(\cA)+\Smin{p}(\cM)
+ \Smin{p}(\cA\otimes\cM)=\Smin{p}(\cA)+\Smin{p}(\cM).
 \]
-for every channel $\cM$ whose output is $\M_2$ or whose Choi rank is at most two. In particular, additivity holds for every pair of qubit channels, and $\Smin{p}(\cA\otimes\cA)=2\,\Smin{p}(\cA)$.
 \end{theorem}
+The result was known at $p=1$ \cite{Wu26}, at $p=2$ and $p\ge4$ \cite{KK06}, and for all $p\ge1$ for unital qubit channels \cite{King02} and generalized amplitude damping channels \cite{Fang26}. For every $0<p<1/2$ there is a qubit channel $\cA$ with $\Smin{p}(\cA\otimes\cA)<2\Smin{p}(\cA)$. Thus the orders in Theorem~\ref{thm:strong} are precisely those for which additivity holds for \emph{every} pair of qubit channels. The corresponding threshold for local additivity is studied by Yang and Gour \cite{YG26}.
 
-The input dimension of $\cM$ in Theorem~\ref{thm:pairs} is arbitrary. For every $0<p<1/2$, there is a qubit channel $\cA$ with $\Smin{p}(\cA\otimes\cA)<2\,\Smin{p}(\cA)$. If (I2) holds throughout $1<q<2$, additivity holds for every pair of qubit channels exactly at $p\in\{0\}\cup[1/2,\infty]$. The corresponding threshold for local additivity is studied by Yang and Gour \cite{YG26}.
+Our second theorem gives the matrix inequality used to treat the full interval $1/2<p<1$. We use the unnormalized Schatten norm $\|X\|_q=(\Tr |X|^q)^{1/q}$.
+\begin{theorem}[Triangular Schatten norm compression]\label{thm:block}
+For $1\le q\le2$ and any compatible rectangular complex matrices $L,M,N$,
+\begin{equation}\label{eq:block}
+ \left\|\tri L M N\right\|_q\ \ge\
+ \left\|\tri{\nn L_q}{\nn M_q}{\nn N_q}\right\|_q .
+\end{equation}
+The constant is sharp for every prescribed triple of norms.
+\end{theorem}
+This proves the triangular case of the lower comparison in Audenaert's Conjecture~1 \cite{Aud08}. King and Nathanson \cite{KN04} proved the diagonal-block inequality. Fang \cite{Fang26} proved the upper triangular norm bound for $q\ge2$. The lower bound in Theorem~\ref{thm:block} includes the case of three $2\times2$ blocks. Its validity in every finite dimension lets us treat arbitrary partner channels.
 
-We believe that every qubit channel is strongly additive at every order $p\ge1/2$. Theorem~\ref{thm:conditional} reduces this question to a R\'enyi version of the block entropy inequality in \cite{Wu26}. A proof for blocks of size $2^{n-1}$ would give $\Smin{p}(\cA^{\otimes n})=n\,\Smin{p}(\cA)$ by Corollary~\ref{cor:powers}.
+A pure input of $\cA\otimes\cM$ has Schmidt rank at most two. Splitting the environment of $\cA$ into two branches gives a triangular coefficient matrix in each branch. At $q=2p$ the direction of norm compression matches the optimization of the output moment. We minimize it for $1/2\le p<1$ and maximize it for $1<p<\infty$. For the lower comparison, we diagonalize $M$ and make $L,N$ positive. Joint convexity allows us to pinch $L^q,N^q$ simultaneously. Their traces are unchanged, so taking $q$-th roots restores the prescribed outer Schatten norms.
 
-The proofs rest on a simple observation. A pure input of $\cA\otimes\cM$ has Schmidt rank at most two, and each of the two Schmidt vectors of the qubit side sees only a two-dimensional part of the environment of $\cA$. We split the environment into two branches such that, in each branch, the joint output has a triangular block form (c.f.\ Proposition~\ref{prop:triangular}). A norm compression inequality for triangular block matrices due to Fang \cite{Fang26} then gives the result for $p\ge1$, and an elementary trace-norm argument gives $p=1/2$. For $1/2<p<1$ we need the reverse inequality. Lemma~\ref{lem:kernel} shows that at a violating minimizer the kernel of the middle block is a common kernel. For two-row or two-column shapes, this reduces the problem to three $2\times2$ blocks. We state that case explicitly as hypothesis (I2).
-
-The paper is organized as follows. Section~\ref{sec:prelim} collects preliminaries, Section~\ref{sec:triangular} contains the triangular reduction, and Section~\ref{sec:strong} proves Theorem~\ref{thm:strong}. Section~\ref{sec:between} treats the orders between one half and one and proves the conditional implication in Theorem~\ref{thm:pairs}. We discuss open problems in Section~\ref{sec:discussion}.
+Sections~\ref{sec:prelim} and~\ref{sec:triangular} give the reduction. Section~\ref{sec:strong} proves Theorem~\ref{thm:strong} using Theorem~\ref{thm:block}. Section~\ref{sec:between} proves the latter from joint convexity, and Sections~\ref{sec:cost}--\ref{contraction} establish that convexity. Section~\ref{sec:equality} characterizes equality for nonzero blocks and Section~\ref{sec:discussion} discusses the scope of the result.
 
 \section{Preliminaries}\label{sec:prelim}
 
-We write $\M_{m\times n}$ for the complex $m\times n$ matrices and $\M_d=\M_{d\times d}$. For $q\ge1$, $\|X\|_q=(\Tr|X|^q)^{1/q}$ is the Schatten $q$-norm and $\|X\|_\infty$ is the operator norm. For a unit vector $\psi$ we also write $\psi$ for the projector $\ket{\psi}\bra{\psi}$.
+We write $\M_{m\times n}$ for the complex $m\times n$ matrices and $\M_d=\M_{d\times d}$. For $0<q<\infty$ we write $\|X\|_q=(\Tr|X|^q)^{1/q}$. This is the Schatten norm for $q\ge1$ and a quasi-norm for $q<1$. We write $\|X\|_\infty$ for the operator norm. For a unit vector $\psi$ we also write $\psi$ for the projector $\ket{\psi}\bra{\psi}$.
 
-We describe channels by their Stinespring isometries. If $V:\CC^{d_A}\to\CC^{d_B}\otimes\CC^{d_E}$ is a Stinespring isometry of $\cN$ (first factor: output, second factor: environment), the \emph{coefficient matrix} $X(x)\in\M_{d_B\times d_E}$ of an input vector $x$ is defined by $Vx=\sum_{b,e}X(x)_{be}\ket{b}\ket{e}$. It depends linearly on $x$, $\|X(x)\|_2=\|x\|$, and
+We describe channels by their Stinespring isometries. If $V:\CC^{d_A}\to\CC^{d_B}\otimes\CC^{d_E}$ is a Stinespring isometry of $\cN$ with output and environment as the first and second factors, the \emph{coefficient matrix} $X(x)\in\M_{d_B\times d_E}$ of an input vector $x$ is defined by $Vx=\sum_{b,e}X(x)_{be}\ket{b}\ket{e}$. It depends linearly on $x$, $\|X(x)\|_2=\|x\|$, and
 \begin{equation}\label{eq:coefficient}
 \cN(xx^*)=X(x)X(x)^*,\qquad \Tr\cN(xx^*)^p=\|X(x)\|_{2p}^{2p}.
 \end{equation}
 We call $\{X(x)\}$ the \emph{Stinespring subspace} of $\cN$. If $\cM$ is a second channel with coefficient matrices $Y(\cdot)$, the coefficient matrix of an input $\psi=\sum_{k,l}c_{kl}\,e_k\otimes f_l$ of $\cN\otimes\cM$ is $\sum_{k,l}c_{kl}\,X(e_k)\otimes Y(f_l)$. We may take $d_E$ equal to the Choi rank of $\cN$.
 
-The minimum in \eqref{eq:defs} is attained at a pure input, by concavity of $\rho\mapsto\Tr\rho^p$ for $0<p<1$, concavity of the von Neumann entropy at $p=1$, and convexity of the Schatten norm at $1<p\le\infty$. At $p=0$ the support of a mixture contains the support of each component of positive weight. For $p>1$ it is convenient to use the maximal output $p$-norm $\nu_p(\cN)=\max_\rho\|\cN(\rho)\|_p$; then $\Smin{p}(\cN)=\frac{p}{1-p}\log\nu_p(\cN)$, and strong additivity of $\cA$ means $\nu_p(\cA\otimes\cM)=\nu_p(\cA)\,\nu_p(\cM)$ for all $\cM$. For $p<1$ we use $\tau_p(\cN)=\min_\rho\Tr\cN(\rho)^p$, so that $\Smin{p}(\cN)=\frac{1}{1-p}\log\tau_p(\cN)$.
+The minimum in \eqref{eq:defs} is attained at a pure input, by concavity of $\rho\mapsto\Tr\rho^p$ for $0<p<1$, concavity of the von Neumann entropy at $p=1$, and convexity of the Schatten norm at $1<p\le\infty$. At $p=0$ the support of a mixture contains the support of each component of positive weight. For $1<p<\infty$ we use the maximal output $p$-norm $\nu_p(\cN)=\max_\rho\|\cN(\rho)\|_p$. Then $\Smin{p}(\cN)=\frac{p}{1-p}\log\nu_p(\cN)$, and strong additivity of $\cA$ means $\nu_p(\cA\otimes\cM)=\nu_p(\cA)\,\nu_p(\cM)$ for all $\cM$. For $0<p<1$ we use $\tau_p(\cN)=\min_\rho\Tr\cN(\rho)^p$, so that $\Smin{p}(\cN)=\frac{1}{1-p}\log\tau_p(\cN)$.
 
 For qubit outputs only the determinant matters. For a channel $\cA$ with output $\M_2$ we put $\delta(\cA)=\min_{\|x\|=1}\det\cA(xx^*)$.
 
@@ -135,7 +145,7 @@ For $q\ge1$, the norm $\big\|\begin{psmallmatrix}x&0\\y&z\end{psmallmatrix}\big\
 \end{lemma}
 
 \begin{proof}
-Multiplying by $\diag(\pm1,\pm1)$ on either side changes the sign of any single entry without changing the singular values. So lowering an entry is a convex combination of the original matrix and a matrix with the same norm, and we conclude by convexity of $\|\cdot\|_q$.
+Multiplying by $\diag(\pm1,\pm1)$ on the left and right allows one to change the sign of any single occupied entry without changing the singular values. So lowering an entry is a convex combination of the original matrix and a matrix with the same norm, and we conclude by convexity of $\|\cdot\|_q$.
 \end{proof}
 
 The next proposition is a lower bound that holds for all channels and orders. We use it for qubit channels with a pure output and at $p=0$.
@@ -165,7 +175,7 @@ Let $E_1,E_2$ be subspaces of a Hilbert space with $\dim E_j\le2$. There are lin
 \end{lemma}
 
 \begin{proof}
-Enlarging the Hilbert space if necessary, we may assume that $\dim E_1=\dim E_2=2$ and that $E_1+E_2$ lies in a four-dimensional subspace $H_0$. Choose orthonormal bases $a_1,a_2$ of $E_1$ and $b_1,b_2$ of $E_2$ with $\langle a_k,b_l\rangle=\delta_{kl}\cos\theta_k$ (principal angles). Then $b_k=\cos\theta_k\,a_k+\sin\theta_k\,d_k$ with $d_1,d_2$ orthonormal and orthogonal to $E_1$; if $\sin\theta_k=0$ we choose $d_k$ so that $a_1,a_2,d_1,d_2$ is an orthonormal basis of $H_0$. The vectors $(a_k\pm\mathrm{i}\,d_k)/\sqrt2$, $k=1,2$, form another orthonormal basis of $H_0$, and we put
+Enlarging the Hilbert space if necessary, we may assume that $\dim E_1=\dim E_2=2$ and that $E_1+E_2$ lies in a four-dimensional subspace $H_0$. Choose orthonormal bases $a_1,a_2$ of $E_1$ and $b_1,b_2$ of $E_2$ with $\langle a_k,b_l\rangle=\delta_{kl}\cos\theta_k$ (principal angles). Then $b_k=\cos\theta_k\,a_k+\sin\theta_k\,d_k$ with $d_1,d_2$ orthonormal and orthogonal to $E_1$. If $\sin\theta_k=0$ we choose $d_k$ so that $a_1,a_2,d_1,d_2$ is an orthonormal basis of $H_0$. The vectors $(a_k\pm\mathrm{i}\,d_k)/\sqrt2$, $k=1,2$, form another orthonormal basis of $H_0$, and we put
 \[
 K_\pm=\sum_{k=1}^2\ket{k}\,\frac{\bra{a_k}\mp\mathrm{i}\bra{d_k}}{\sqrt2}.
 \]
@@ -181,9 +191,9 @@ where the blocks $L,M,N$ belong to $Y(\mathrm{span}\{y_1,y_2\})$, $\|Z\|_2=1$, a
 \end{proposition}
 
 \begin{proof}
-Let $K_\pm$ be as in Lemma~\ref{lem:split}. The vectors $\xi^\pm_j=\sqrt2\,(I\otimes K_\pm)Vx_j\in\CC^2\otimes\CC^2$ are unit vectors with the same output state $\cA(x_jx_j^*)$ as $Vx_j$. Since $K_+^*K_++K_-^*K_-=I$ on $E_1+E_2$, the environment of $\cA$ can be traced out separately in the two branches: $(\cA\otimes\cM)(\psi)=\frac12(\omega_++\omega_-)$, where $\omega_\pm$ is the output state of $\Psi_\pm=\sum_j\sqrt{w_j}\,\xi^\pm_j\otimes Wy_j$. As $Wy_1\perp Wy_2$, each $\Psi_\pm$ is a unit vector.
+Let $K_\pm$ be as in Lemma~\ref{lem:split}. The vectors $\xi^\pm_j=\sqrt2\,(I\otimes K_\pm)Vx_j\in\CC^2\otimes\CC^2$ are unit vectors with the same output state $\cA(x_jx_j^*)$ as $Vx_j$. Since $K_+^*K_++K_-^*K_-=I$ on $E_1+E_2$, tracing out the environment of $\cA$ separately in the two branches gives $(\cA\otimes\cM)(\psi)=\frac12(\omega_++\omega_-)$, where $\omega_\pm$ is the output state of $\Psi_\pm=\sum_j\sqrt{w_j}\,\xi^\pm_j\otimes Wy_j$. As $Wy_1\perp Wy_2$, each $\Psi_\pm$ is a unit vector.
 
-Fix a sign, and let $T_j\in\M_2$ be the coefficient matrix of $\xi^\pm_j$, so that $T_jT_j^*=\cA(x_jx_j^*)$. The two matrices $T_1,T_2$ can be made lower triangular at the same time: the quadratic form $v\mapsto\det[T_1v,T_2v]$ on $\CC^2$ has a zero $v\ne0$, so $T_1v$ and $T_2v$ are parallel. We take $v/\|v\|$ as the second basis vector of the environment $\CC^2$, and a unit vector orthogonal to $T_1v$ and $T_2v$ as the first basis vector of the output. The second change of basis only conjugates $\omega_\pm$ by a unitary, and the first one does not change $\omega_\pm$. Now $T_j=\begin{psmallmatrix}\alpha_j&0\\ \beta_j&\gamma_j\end{psmallmatrix}$, and the coefficient matrix $\sum_j\sqrt{w_j}\,T_j\otimes Y(y_j)$ of $\Psi_\pm$ has the form \eqref{eq:Z} with
+Fix a sign, and let $T_j\in\M_2$ be the coefficient matrix of $\xi^\pm_j$, so that $T_jT_j^*=\cA(x_jx_j^*)$. To make $T_1,T_2$ lower triangular at the same time, observe that the quadratic form $v\mapsto\det[T_1v,T_2v]$ on $\CC^2$ has a zero $v\ne0$, so $T_1v$ and $T_2v$ are parallel. Multiply both matrices on the right by a unitary with second column $v/\|v\|$, and on the left by a unitary whose first row annihilates $T_1v$ and $T_2v$. Right multiplication leaves $\omega_\pm$ unchanged and left multiplication conjugates it by a unitary. Now $T_j=\begin{psmallmatrix}\alpha_j&0\\ \beta_j&\gamma_j\end{psmallmatrix}$, and the coefficient matrix $\sum_j\sqrt{w_j}\,T_j\otimes Y(y_j)$ of $\Psi_\pm$ has the form \eqref{eq:Z} with
 \[
 L=Y\Big(\sum_j\sqrt{w_j}\,\alpha_jy_j\Big),\qquad M=Y\Big(\sum_j\sqrt{w_j}\,\beta_jy_j\Big),\qquad N=Y\Big(\sum_j\sqrt{w_j}\,\gamma_jy_j\Big).
 \]
@@ -193,7 +203,7 @@ Clearly $\|Z\|_2=\|\Psi_\pm\|=1$. Since $Y(\cdot)$ is isometric and $y_1\perp y_
 \]
 \end{proof}
 
-So everything comes down to norm compression for triangular block matrices. We replace each block by its Hilbert--Schmidt norm and write
+To compare each branch with the one-channel outputs, replace each block by its Hilbert--Schmidt norm and write
 \begin{equation}\label{eq:D}
 D=\begin{pmatrix}\|L\|_2&0\\ \|M\|_2&\|N\|_2\end{pmatrix}.
 \end{equation}
@@ -208,12 +218,12 @@ Let $L,M,N$ be complex matrices of the same size and $Z=\begin{psmallmatrix}L&0\
 \end{lemma}
 
 \begin{proof}
-Part (a) is Fang's theorem \cite[Theorem~3]{Fang26}; for $q\ge4$ it also follows from Audenaert's work \cite[Section~4.4]{Aud08}. For (b) we may assume that the blocks are square. Using polar decompositions, choose unitaries $U_2$, then $U_1$, then $V_2$ with $U_2M\ge0$, $U_1L\ge0$ and $U_2NV_2^*\ge0$. Replacing $Z$ by $\diag(U_1,U_2)\,Z\,\diag(I,V_2)^*$ changes neither side, so we may assume $L,M,N\ge0$. Then the partial trace over the blocks maps $Z$ to $\begin{psmallmatrix}\Tr L&0\\ \Tr M&\Tr N\end{psmallmatrix}$, which is the matrix on the right-hand side, and the partial trace does not increase the trace norm.
+Part (a) is Fang's theorem \cite[Theorem~3]{Fang26}. For $q\ge4$ it also follows from Audenaert's work \cite[Section~4.4]{Aud08}. For (b) pad with zeros to make the blocks square. Using polar decompositions, choose unitaries $U_2$, then $U_1$, then $V_2$ with $U_2M\ge0$, $U_1L\ge0$ and $U_2NV_2^*\ge0$. Replacing $Z$ by $\diag(U_1,U_2)\,Z\,\diag(I,V_2)^*$ changes neither side, so we may assume $L,M,N\ge0$. Then the partial trace over the blocks maps $Z$ to $\begin{psmallmatrix}\Tr L&0\\ \Tr M&\Tr N\end{psmallmatrix}$, which is the matrix on the right-hand side, and the partial trace does not increase the trace norm.
 \end{proof}
 
-\section{Strong additivity at the orders zero, one half, and at least one}\label{sec:strong}
 
-\begin{proof}[Proof of Theorem~\ref{thm:strong} for $p=1/2$ and $p\ge1$]
+\section{Strong additivity and tensor powers}\label{sec:strong}
+\begin{proof}[Proof of Theorem~\ref{thm:strong} for $p\ge1/2$]
 It suffices to consider a pure input $\psi$ as in \eqref{eq:schmidt}. Let $Z_\pm=\begin{psmallmatrix}L_\pm&0\\M_\pm&N_\pm\end{psmallmatrix}$ be as in Proposition~\ref{prop:triangular}, and let $D_\pm$ be the corresponding matrices \eqref{eq:D}.
 
 Let $1<p<\infty$ and $q=2p$. For $B=Y(v)$ we have $\|B\|_q^2=\|\cM(vv^*)\|_p\le\nu_p(\cM)\|B\|_2^2$. Lemma~\ref{lem:fang}(a) and Lemma~\ref{lem:mono} give
@@ -222,23 +232,30 @@ Let $1<p<\infty$ and $q=2p$. For $B=Y(v)$ we have $\|B\|_q^2=\|\cM(vv^*)\|_p\le\
 \]
 By the triangle inequality, $\|(\cA\otimes\cM)(\psi)\|_p\le\nu_p(\cA)\nu_p(\cM)$, which is strong additivity at order $p$.
 
-Let $p=1/2$. Now $\|B\|_1=\Tr\cM(vv^*)^{1/2}\ge\tau_{1/2}(\cM)\|B\|_2$, and Lemma~\ref{lem:fang}(b) and Lemma~\ref{lem:mono} give
+Let $1/2\le p<1$ and $q=2p$. Every block $B=Y(v)$ satisfies
 \[
-\Tr\omega_\pm^{1/2}=\|Z_\pm\|_1\ge\tau_{1/2}(\cM)\,\|D_\pm\|_1=\tau_{1/2}(\cM)\Tr\big(D_\pm D_\pm^*\big)^{1/2}\ge\tau_{1/2}(\cM)\,\tau_{1/2}(\cA).
+ \|B\|_q^q=\Tr\cM(vv^*)^p\ge \tau_p(\cM)\|B\|_2^q .
 \]
-Since $\rho\mapsto\Tr\rho^{1/2}$ is concave, $\Tr(\cA\otimes\cM)(\psi)^{1/2}\ge\tau_{1/2}(\cA)\tau_{1/2}(\cM)$.
+This also holds when $v=0$. Apply Theorem~\ref{thm:block} to each branch and then Lemma~\ref{lem:mono} to its scalar triangle. The determinant estimate and Lemma~\ref{lem:det} give the last inequality in
+\[
+ \Tr\omega_\pm^p=\|Z_\pm\|_q^q
+ \ge \tau_p(\cM)\|D_\pm\|_q^q
+ =\tau_p(\cM)\Tr(D_\pm D_\pm^*)^p
+ \ge\tau_p(\cM)\tau_p(\cA).
+\]
+By concavity of $\rho\mapsto\Tr\rho^p$, the same lower bound holds for the moment of the average $(\omega_++\omega_-)/2$. Taking the minimum and then using product inputs proves the equality. There is no dimension or Choi rank condition on the partner.
 
-Finally, the cases $p=1$ and $p=\infty$ follow by letting $p\to1$ and $p\to\infty$: in a fixed dimension $D$, $S_p(\rho)$ is jointly continuous in $(p,\rho)$ for $0<p<\infty$, and for $p>1$ one has $0\le S_p-S_\infty\le\frac{\log D}{p-1}$.
+Finally, the cases $p=1$ and $p=\infty$ follow by letting $p\to1$ and $p\to\infty$. In a fixed dimension $D$, $S_p(\rho)$ is jointly continuous in $(p,\rho)$ for $0<p<\infty$, and for $p>1$ one has $0\le S_p-S_\infty\le\frac{\log D}{p-1}$.
 \end{proof}
 
-At $p=0$, the order is the logarithm of the rank, and we need a different argument.
+At $p=0$, the entropy is the logarithm of the rank. We use a separate rank argument.
 
 \begin{proposition}[Order zero]\label{prop:rank}
 Every qubit channel $\cA$ is strongly additive at $p=0$. Equivalently, the minimal output rank $r(\cN)=\min_\rho\rank\cN(\rho)$ satisfies $r(\cA\otimes\cM)=r(\cA)\,r(\cM)$ for every channel $\cM$.
 \end{proposition}
 
 \begin{proof}
-The minimal output rank is the least rank of a nonzero element of the Stinespring subspace. Let $\mathcal U$ and $\mathcal V$ be the Stinespring subspaces of $\cA$ and $\cM$, let $A,B$ be a basis of $\mathcal U$, and put $r=r(\cM)$. Every element of the Stinespring subspace of $\cA\otimes\cM$ has the form $Z=A\otimes X+B\otimes Y$ with $X,Y\in\mathcal V$, and product inputs give $r(\cA\otimes\cM)\le r(\cA)\,r$. If $r(\cA)=1$, the reverse inequality is Proposition~\ref{prop:pure}. So let $r(\cA)=2$, i.e.\ every nonzero element of $\mathcal U$ has rank two, and let $X,Y$ be linearly independent, since otherwise $Z$ is a product. There is a vector $v$ with $Av=0$ and $Bv\neq0$: otherwise $B=DA$ for some $D\in\M_2$, and $B-\lambda A$ would have rank at most one for an eigenvalue $\lambda$ of $D$. Choose the output basis of $\cA$ so that $Bv=(1,0)^T$, and a vector $w$ with $(Aw)_2\neq0$. Multiplying $Z$ from the right by $[v,w]\otimes I$, we obtain
+The minimal output rank is the least rank of a nonzero element of the Stinespring subspace. Let $\mathcal U$ and $\mathcal V$ be the Stinespring subspaces of $\cA$ and $\cM$, let $A,B$ be a basis of $\mathcal U$, and put $r=r(\cM)$. Every element of the Stinespring subspace of $\cA\otimes\cM$ has the form $Z=A\otimes X+B\otimes Y$ with $X,Y\in\mathcal V$, and product inputs give $r(\cA\otimes\cM)\le r(\cA)\,r$. If $r(\cA)=1$, the reverse inequality is Proposition~\ref{prop:pure}. So let $r(\cA)=2$, i.e.\ every nonzero element of $\mathcal U$ has rank two, and let $X,Y$ be linearly independent, since otherwise $Z$ is a product. There is a vector $v$ with $Av=0$ and $Bv\neq0$. Otherwise $B=DA$ for some $D\in\M_2$, and $B-\lambda A$ would have rank at most one for an eigenvalue $\lambda$ of $D$. Rescale $v$ and choose the output basis of $\cA$ so that $Bv=(1,0)^T$. Since $A$ has rank two, choose $w$ with $(Aw)_2\neq0$. Multiplying $Z$ from the right by $[v,w]\otimes I$, we obtain
 \[
 \begin{pmatrix}Y&\alpha X+\beta Y\\0&\gamma X+\kappa Y\end{pmatrix}
 \]
@@ -247,169 +264,461 @@ for some scalars $\alpha,\beta,\kappa$ and $\gamma=(Aw)_2\neq0$. Both diagonal b
 
 This completes the proof of Theorem~\ref{thm:strong}.
 
-\section{Orders between one half and one}\label{sec:between}
-
-For $1/2<p<1$, the argument of Section~\ref{sec:strong} needs the reverse of Lemma~\ref{lem:fang}(a), which we believe to be true.
-
-\begin{conjecture}[R\'enyi block inequality]\label{conj:block}
-For $1<q<2$ and complex matrices $L,M,N$ for which $Z=\begin{psmallmatrix}L&0\\M&N\end{psmallmatrix}$ is defined,
-\begin{equation}\label{eq:block}
-\|Z\|_q\ \ge\ \Big\|\begin{pmatrix}\|L\|_q&0\\ \|M\|_q&\|N\|_q\end{pmatrix}\Big\|_q .
-\end{equation}
-\end{conjecture}
-
-Let us explain the name. Normalize $\|Z\|_2=1$ and let $D$ be as in \eqref{eq:D}. At $q=2$ both sides of \eqref{eq:block} are equal to one. Differentiating at $q=2$, one finds that \eqref{eq:block} for $q$ close to $2$ implies the entropy inequality
-\begin{equation}\label{eq:entropy}
-S(ZZ^*)\ \ge\ S(DD^*)+\sum_{B\in\{L,M,N\}}\|B\|_2^2\,S\Big(\frac{BB^*}{\|B\|_2^2}\Big),
-\end{equation}
-where zero blocks contribute zero. This is a special case of the block entropy inequality of \cite{Wu26}. So Conjecture~\ref{conj:block} is a R\'enyi version of \eqref{eq:entropy}. At the other end, \eqref{eq:block} holds for $q=1$ by Lemma~\ref{lem:fang}(b), and it is reversed for $q\ge2$ by Lemma~\ref{lem:fang}(a).
-
-\begin{theorem}[Conditional strong additivity]\label{thm:conditional}
-Let $1/2<p<1$ and $q=2p$. If \eqref{eq:block} holds whenever $L,M,N$ lie in a common two-dimensional space of matrices, then every qubit channel is strongly additive at order $p$. In particular, if Conjecture~\ref{conj:block} is true, then every qubit channel is strongly additive at every order $p\ge1/2$.
-\end{theorem}
-
-\begin{proof}
-The blocks in Proposition~\ref{prop:triangular} lie in a two-dimensional space, namely in $Y(\mathrm{span}\{y_1,y_2\})$, so \eqref{eq:block} applies to them. Now repeat the proof for $p=1/2$ with $\tau_p$ in place of $\tau_{1/2}$. For $B=Y(v)$ we have $\|B\|_q^q=\Tr\cM(vv^*)^p\ge\tau_p(\cM)\|B\|_2^q$, so \eqref{eq:block}, Lemma~\ref{lem:mono} and Lemma~\ref{lem:det} give
-\[
-\Tr\omega_\pm^p=\|Z_\pm\|_q^q\ge\tau_p(\cM)\Tr\big(D_\pm D_\pm^*\big)^p\ge\tau_p(\cM)\,\tau_p(\cA),
-\]
-and we conclude by the concavity of $\rho\mapsto\Tr\rho^p$.
-\end{proof}
-
-We now reduce \eqref{eq:block} for two-row or two-column shapes to square blocks of size two, and deduce Theorem~\ref{thm:pairs} under its stated hypothesis. Throughout the rest of this section $1<q<2$ and $p=q/2$. We call $Z=\begin{psmallmatrix}L&0\\M&N\end{psmallmatrix}$ a \emph{triangle} with blocks $L\in\M_{k_1\times h_1}$, $M\in\M_{k_2\times h_1}$ and $N\in\M_{k_2\times h_2}$, and we call $(k_1,k_2;h_1,h_2)$ its \emph{shape}. We write
-\[
-x=\Tr|L|^q,\quad y=\Tr|M|^q,\quad z=\Tr|N|^q,\qquad a=x^{1/q},\quad b=y^{1/q},\quad c=z^{1/q}
-\]
-for the block masses and norms, and
-\begin{equation}\label{eq:g}
-g(x,y,z)=\Tr\Big|\begin{pmatrix}a&0\\b&c\end{pmatrix}\Big|^q,
-\end{equation}
-so that \eqref{eq:block} reads $\Tr|Z|^q\ge g(x,y,z)$. By Lemma~\ref{lem:mono}, $g(x,y,z)\ge\max\{x,y,z\}$, so for $Z\ne0$ the ratio
-\[
-\varrho(Z)=\frac{\Tr|Z|^q}{g(x,y,z)}
-\]
-is defined. It is continuous and does not change when $Z$ is multiplied by a scalar, so on the nonzero triangles of a fixed shape it attains a minimum $\delta$. Inequality \eqref{eq:block} holds for that shape if and only if $\delta\ge1$, and we call a triangle with $\varrho(Z)=\delta$ a \emph{minimizer}. Triangles with scalar blocks have ratio one, so $\delta\le1$.
-
-The ratio does not change under $Z\mapsto\diag(U_1,U_2)\,Z\,\diag(V_1,V_2)$ with unitaries $U_j,V_j$, or under the \emph{reversal} $Z\mapsto\begin{psmallmatrix}N^*&0\\M^*&L^*\end{psmallmatrix}$, which exchanges the roles of $L$ and $N$ (note that $g(x,y,z)=g(z,y,x)$). Adding zero rows or columns to the blocks changes nothing either. The argument uses the following diagonal-block theorem and a separate hypothesis at the specified $q$.
-\begin{enumerate}[leftmargin=3em]
-\item[(I1)] Inequality \eqref{eq:block} holds when $L$, $M$ and $N$ are diagonal (King and Nathanson \cite{KN04}). Applied to direct sums of scalar triangles, this says that $g$ is subadditive; since $g$ is homogeneous of degree one, $g$ is convex on $[0,\infty)^3$.
-\item[(I2)] \textbf{Two-by-two compression hypothesis.} For arbitrary complex $L,M,N\in\M_2$, inequality \eqref{eq:block} holds at this $q$. This assertion includes noncommuting blocks. We do not have a proof in this manuscript. Theorem~\ref{thm:pairs} and Theorem~\ref{thm:tworow} use it as a hypothesis. Lemmas~\ref{lem:scalar}--\ref{lem:kernel} and Proposition~\ref{prop:sizeD} do not require (I2).
-\end{enumerate}
-
-\begin{lemma}[Scalar triangles]\label{lem:scalar}
-Let $a,b,c>0$ and $X=\begin{psmallmatrix}a&0\\b&c\end{psmallmatrix}$, let $\lambda_+>\lambda_-$ be the eigenvalues of $X^*X$, and let $\lambda^p=\kappa_1\lambda+\kappa_0$ be the chord of $\lambda\mapsto\lambda^p$ through $\lambda_-$ and $\lambda_+$. Then $\kappa_1,\kappa_0>0$, and the gradient $(u,v,w)$ of $g$ at $(a^q,b^q,c^q)$ is
-\begin{equation}\label{eq:weights}
-u=\kappa_1a^{2-q}+\kappa_0a^{-q},\qquad v=\kappa_1b^{2-q},\qquad w=\kappa_1c^{2-q}+\kappa_0c^{-q}.
-\end{equation}
-Moreover $g(x',y',z')\ge ux'+vy'+wz'$ for all $x',y',z'\ge0$, with equality at $(a^q,b^q,c^q)$. In particular $0<u,w\le1$ and $v>0$.
-\end{lemma}
-
-\begin{proof}
-The eigenvalues are distinct because $bc\ne0$. The function $\lambda^p$ agrees with its chord on the spectrum of $X^*X$, so $(X^*X)^{p-1}=\kappa_1+\kappa_0(X^*X)^{-1}$ and
-\[
-X|X|^{q-2}=\kappa_1X+\kappa_0X^{-*},\qquad X^{-*}=\begin{pmatrix}1/a&-b/(ac)\\0&1/c\end{pmatrix}.
-\]
-Since $\frac{d}{dx}\Tr|X|^q=q\,\mathrm{Re}\Tr\big((X|X|^{q-2})^*\partial_xX\big)$ and $a=x^{1/q}$, we get $u=(X|X|^{q-2})_{11}\,a^{1-q}$, and similarly for $v$ and $w$; this is \eqref{eq:weights}. The slope $\kappa_1$ is positive since $\lambda^p$ is increasing, and the intercept $\kappa_0$ is positive since $\lambda^p$ is strictly concave. By (I1), $g$ is convex, and as it is homogeneous of degree one its tangent plane at $(a^q,b^q,c^q)$ passes through the origin. This is the inequality. At $(1,0,0)$ and $(0,0,1)$ it gives $u\le g(1,0,0)=1$ and $w\le1$, and positivity follows from \eqref{eq:weights}.
-\end{proof}
-
-The exterior weight bounds needed for dimension reduction also have a direct proof.
-The diagonal entry $a^2$ of $XX^*$ lies strictly between $\lambda_-$ and $\lambda_+$, since the off-diagonal entry $ab$ is nonzero. The same holds for the diagonal entry $c^2$ of $X^*X$, whose off-diagonal entry is $bc$. Strict concavity of $t^p$ on this interval gives
-\[
-\kappa_1a^2+\kappa_0<a^{2p},\qquad \kappa_1c^2+\kappa_0<c^{2p}.
-\]
-Dividing by $a^q$ and $c^q$, respectively, in \eqref{eq:weights} yields $u,w<1$. Thus the exterior weight bounds used below are independent of (I1).
-
-\begin{lemma}[Zero blocks]\label{lem:zero}
-If one of $L,M,N$ is zero, then \eqref{eq:block} holds.
-\end{lemma}
-
-\begin{proof}
-If $M=0$, then $Z=L\oplus N$ and both sides of \eqref{eq:block} raised to the power $q$ are $x+z$. If $L=0$, then $\Tr|Z|^q=\Tr(MM^*+NN^*)^p$. For $0<p<1$ the map $A\mapsto\|A\|_p=(\Tr A^p)^{1/p}$ is superadditive on positive semidefinite matrices, because by the reverse H\"older inequality it is the infimum of the linear functions $A\mapsto\Tr AC$ over $C>0$ with $\Tr C^{-p/(1-p)}=1$. Hence
-\[
-\Tr|Z|^q\ge\big(\|MM^*\|_p+\|NN^*\|_p\big)^p=(b^2+c^2)^{q/2}=g(0,y,z).
-\]
-The case $N=0$ follows by reversal.
-\end{proof}
-
-\begin{lemma}[Variational equations]\label{lem:var}
-Fix a shape for which $\delta<1$, and let $Z$ be a minimizer. Then $x,y,z>0$. Let $(u,v,w)$ be the gradient of $g$ at $(x,y,z)$ and let $G=Z|Z|^{q-2}$, where $|Z|^{q-2}$ is taken to be zero on $\ker Z$. Then
-\begin{equation}\label{eq:var}
-G_{11}=\delta u\,L|L|^{q-2},\qquad G_{21}=\delta v\,M|M|^{q-2},\qquad G_{22}=\delta w\,N|N|^{q-2},
-\end{equation}
-and
-\begin{equation}\label{eq:ZG}
-Z^*G=|Z|^q,\qquad GZ^*=|Z^*|^q.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-By Lemma~\ref{lem:zero}, a triangle with a zero block has ratio at least one, so no block of $Z$ is zero and $x,y,z>0$. The function $g$ is differentiable on $(0,\infty)^3$, with the gradient given by Lemma~\ref{lem:scalar}. On triangles $Z'$ of the given shape, the function $\Phi(Z')=\Tr|Z'|^q-\delta\,g(x',y',z')$ is nonnegative and vanishes at $Z$. Since $q>1$, the map $X\mapsto\Tr|X|^q$ is continuously differentiable on rectangular matrices, with derivative $E\mapsto q\,\mathrm{Re}\Tr\big((X|X|^{q-2})^*E\big)$. Differentiating $\Phi$ at $Z$ in the direction of a perturbation $E$ of $L$ alone gives $\mathrm{Re}\Tr\big((G_{11}-\delta uL|L|^{q-2})^*E\big)=0$ for all $E$, which is the first identity in \eqref{eq:var}. The other two are obtained in the same way. Finally, $Z^*G=Z^*Z|Z|^{q-2}=|Z|^q$, and $GZ^*=Z|Z|^{q-2}Z^*=|Z^*|^q$ by the polar decomposition of $Z$.
-\end{proof}
-
-\begin{lemma}[Kernel lemma]\label{lem:kernel}
-In the situation of Lemma~\ref{lem:var},
-\begin{equation}\label{eq:kernel}
-(1-\delta u)\,|L|^q\le\delta v\,|M|^q,\qquad (1-\delta w)\,|N^*|^q\le\delta v\,|M^*|^q .
-\end{equation}
-Hence $\ker M\subseteq\ker L$ and $\ran N\subseteq\ran M$. Consequently, $Z$ has the same nonzero singular values as a triangle $Z'$ whose blocks are square matrices of size $\rank M$, and whose blocks have the same nonzero singular values as those of $Z$. In particular $\varrho(Z')=\delta$.
-\end{lemma}
-
-\begin{proof}
-Since $Z^*Z-(L^*L\oplus0)=[M\ N]^*[M\ N]\ge0$ and $\lambda\mapsto\lambda^p$ is operator monotone, $|Z|^q=(Z^*Z)^p\ge|L|^q\oplus0$. By \eqref{eq:var}, the upper-left block of $Z^*G=|Z|^q$ is $L^*G_{11}+M^*G_{21}=\delta u|L|^q+\delta v|M|^q$. Comparing the two gives the first inequality in \eqref{eq:kernel}. The second follows in the same way from $ZZ^*\ge0\oplus NN^*$ and the lower-right block $G_{21}M^*+G_{22}N^*=\delta v|M^*|^q+\delta w|N^*|^q$ of $GZ^*$. By Lemma~\ref{lem:scalar}, $u,w\le1<1/\delta$. So \eqref{eq:kernel} gives $\ker M\subseteq\ker L$ and $\ker M^*\subseteq\ker N^*$, and the latter means $\ran N\subseteq\ran M$.
-
-For the last statement, pad the blocks with zeros so that all are $n\times n$ with $n\ge\rank M=:m$. Choose isometries $S_1,R_2:\CC^m\to\CC^n$ onto $\ran M^*$ and $\ran M$, and isometries $R_1,S_2:\CC^m\to\CC^n$ whose ranges contain $\ran L$ and $\ran N^*$. This is possible because $L$ vanishes on $\ker M=(\ran M^*)^\perp$, so that $\rank L\le m$, and $\rank N\le m$. Then $L=R_1R_1^*LS_1S_1^*$, $M=R_2R_2^*MS_1S_1^*$ and $N=R_2R_2^*NS_2S_2^*$, that is,
-\[
-Z=\diag(R_1,R_2)\,Z'\,\diag(S_1,S_2)^*,\qquad Z'=\begin{pmatrix}R_1^*LS_1&0\\R_2^*MS_1&R_2^*NS_2\end{pmatrix}.
-\]
-As $\diag(R_1,R_2)$ and $\diag(S_1,S_2)$ are isometries, the claims follow.
-\end{proof}
-
-\begin{theorem}[Two rows or two columns]\label{thm:tworow}
-Let $1<q<2$ and assume \textup{(I2)} at this $q$. Then \eqref{eq:block} holds for every triangle in which $M$ and $N$ have at most two rows, and for every triangle in which $L$ and $M$ have at most two columns.
-\end{theorem}
-
-\begin{proof}
-For such a shape, $\rank M\le2$ for every triangle. Suppose that the minimum $\delta$ for this shape is less than one. By Lemma~\ref{lem:kernel}, a minimizer has the same ratio $\delta$ as a triangle whose blocks are square of size $\rank M\le2$. If the size is one, the blocks are scalars and the ratio is one. If the size is two, the ratio is at least one by (I2). Both contradict $\delta<1$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:pairs}]
-Take $e$ in the Stinespring isometry $W:\CC^d\to\CC^{d'}\otimes\CC^e$ of $\cM$ equal to the Choi rank of $\cM$. Then the coefficient matrices $Y(v)\in\M_{d'\times e}$ have $d'$ rows and $e$ columns, and under our assumption $d'\le2$ or $e\le2$. Let $\psi$ be a pure input of $\cA\otimes\cM$. The blocks of the triangles $Z_\pm$ in Proposition~\ref{prop:triangular} are coefficient matrices of $\cM$, so Theorem~\ref{thm:tworow} applies to them. Now argue as in the proof of Theorem~\ref{thm:conditional}: for a block $B=Y(v)$ we have $\|B\|_q^q\ge\tau_p(\cM)\|B\|_2^q$, and \eqref{eq:block}, Lemma~\ref{lem:mono} and Lemma~\ref{lem:det} give
-\[
-\Tr\omega_\pm^p=\|Z_\pm\|_q^q\ge\tau_p(\cM)\Tr\big(D_\pm D_\pm^*\big)^p\ge\tau_p(\cM)\,\tau_p(\cA).
-\]
-By concavity, $\Tr(\cA\otimes\cM)(\psi)^p\ge\tau_p(\cA)\tau_p(\cM)$. Taking logarithms and dividing by $1-p>0$ gives $\Smin{p}(\cA\otimes\cM)\ge\Smin{p}(\cA)+\Smin{p}(\cM)$, and product inputs give the reverse inequality.
-\end{proof}
-
-For larger second channels, the same argument reduces additivity to \eqref{eq:block} for square blocks of bounded size.
-
-\begin{proposition}\label{prop:sizeD}
-Let $1/2<p<1$, $q=2p$ and $D\ge2$, and suppose that \eqref{eq:block} holds for all triangles with $D\times D$ blocks. Then \eqref{eq:block} holds for every triangle in which $M$ and $N$ have at most $D$ rows, or $L$ and $M$ have at most $D$ columns. Consequently $\Smin{p}(\cA\otimes\cM)=\Smin{p}(\cA)+\Smin{p}(\cM)$ for every qubit channel $\cA$ and every channel $\cM$ whose output dimension or Choi rank is at most $D$.
-\end{proposition}
-
-\begin{proof}
-Padding with zeros, \eqref{eq:block} holds for square blocks of every size at most $D$. For a shape as in the statement, $\rank M\le D$ for every triangle, so by Lemma~\ref{lem:kernel} a violating minimizer would give a violating triangle with square blocks of size $\rank M\le D$. The second statement follows as in the proof of Theorem~\ref{thm:pairs}.
-\end{proof}
-
 \begin{corollary}[Tensor powers]\label{cor:powers}
-Let $1/2<p<1$ and $n\ge2$. If \eqref{eq:block} holds for all triangles with $2^{n-1}\times2^{n-1}$ blocks, then $\Smin{p}(\cA^{\otimes k})=k\,\Smin{p}(\cA)$ for every qubit channel $\cA$ and every $k\le n$.
+For every qubit channel $\cA$, every integer $n\ge1$ and every $p\in\{0\}\cup[1/2,\infty]$,
+\[
+ \Smin{p}(\cA^{\otimes n})=n\,\Smin{p}(\cA).
+\]
 \end{corollary}
-
 \begin{proof}
-By induction on $k$: write $\cA^{\otimes k}=\cA\otimes\cA^{\otimes(k-1)}$, where the second factor has output dimension $2^{k-1}\le2^{n-1}$, and apply Proposition~\ref{prop:sizeD}.
+The case $n=1$ is immediate. At each induction step take $\cM=\cA^{\otimes(n-1)}$ in Theorem~\ref{thm:strong}.
 \end{proof}
 
-For $n=2$, the hypothesis of Corollary~\ref{cor:powers} is (I2). For $n=3$, compression for $4\times4$ blocks suffices and includes the smaller block sizes by zero padding.
+\section{Triangular compression by joint convexity}\label{sec:between}
+We first relate Theorem~\ref{thm:block} to the entropy bound at order one. Write $S=S_1$. Normalize $\|Z\|_2=1$, write $(B_1,B_2,B_3)=(L,M,N)$ and let $D$ be as in \eqref{eq:D}. At $q=2$ both sides of \eqref{eq:block} are equal to one. Differentiating at $q=2$, one finds that \eqref{eq:block} for $q$ close to $2$ implies the entropy inequality
+\begin{equation}\label{eq:entropy}
+S(ZZ^*)\ \ge\ S(DD^*)+\sum_{j=1}^{3}\|B_j\|_2^2\,S\Big(\frac{B_jB_j^*}{\|B_j\|_2^2}\Big),
+\end{equation}
+where zero blocks contribute zero. This is a special case of the Schur-weighted block entropy inequality of \cite{Wu26}. To see the differentiation explicitly, use the $q$-th powers of the two norms. For each nonzero block the derivative of its squared norm at $q=2$ is $-\frac{\ln 2}{2}\|B\|_2^2 S(BB^*/\|B\|_2^2)$. At $q=2$ the squared Hilbert--Schmidt norm of the scalar triangle is the sum of these squared block norms. The derivative from the exponent of the trace power itself gives $-\frac{\ln 2}{2}S(DD^*)$ on the scalar side and $-\frac{\ln 2}{2}S(ZZ^*)$ on the matrix side. Since the nonnegative difference vanishes at $2$, its left derivative is nonpositive.
+
+\begin{theorem}[Joint convexity of the outer powers]\label{conv}
+For $1<q<2$ and fixed $M\in\mathbb C^{n\times n}$, the function
+\[
+ \Phi_M(R,T)=\Tr\left|\tri{R^{1/q}}{M}{T^{1/q}}\right|^q
+\]
+is jointly convex on pairs of positive semidefinite $n\times n$ matrices.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem \ref{thm:block} from Theorem \ref{conv}]
+Pad the four block spaces to the same dimension by adding zero rows and columns. A singular value decomposition puts $M$ in nonnegative diagonal form. The remaining top-row and right-column unitaries make $L,N$ positive semidefinite. These transformations preserve every norm in \eqref{eq:block}.
+
+Take $R=L^q$, $T=N^q$. Conjugation by the same diagonal sign matrix on both arguments leaves $\Phi_M$ unchanged. Average over all signs. With $\Delta$ denoting diagonal pinching, joint convexity gives
+\[
+ \Phi_M(R,T)\ge\Phi_M(\Delta R,\Delta T)
+ =\sum_i g(R_{ii},M_{ii}^q,T_{ii}),\qquad
+ g(x,y,z)=\left\|\tri{x^{1/q}}{y^{1/q}}{z^{1/q}}\right\|_q^q .
+\]
+For $y>0$, $g(x,y,z)=y\,\Phi_{[1]}(x/y,z/y)$ in dimension one. This perspective is convex by Theorem \ref{conv}, and continuity covers $y=0$. Homogeneity gives subadditivity. Thus the sum is at least $g(\Tr R,\Tr M^q,\Tr T)$, as required. Continuity in $q$ gives both endpoints. Placing each prescribed norm at the first entry of its block and zeros elsewhere gives equality.
+\end{proof}
+
+\textit{Guide to the proof.}
+The main calculation in Section \ref{hessian} writes the second derivative as a sum of two single-block terms and a quadratic form that couples the blocks. Lemma \ref{cost} bounds the latter by using the zero corner of the triangle. Lemma \ref{tangentlemma} then controls the two single-block terms separately. The proof of the scalar estimate behind Lemma \ref{cost} is deferred to Sections \ref{stieltjes} and \ref{contraction}. Proposition \ref{equality} characterizes equality when all three blocks are nonzero.
+
+\section{A quadratic inequality for two compressions}\label{sec:cost}
+Throughout the proof of joint convexity, the parameter $p=q/2$ lies strictly between one half and one. Set
+\[
+ p=\frac q2,\quad r=\frac1p=1+d,\quad a=\frac r2,\quad b=1-a=\frac{1-d}{2}.
+\]
+Thus $0<d<1$, $a-b=d$ and $a+b=1$. Write $k[x,y]$ and $k[x,y,z]$ for divided differences, using derivatives at repeated nodes. Define
+\[
+ \varphi(x)=x^r,\qquad D(x,y)=\varphi[x,y],\qquad
+ h(s)=D(s,1),\qquad f(s)=s^{1-d}h(s)=s h(1/s).
+\]
+On matrices use the Hilbert--Schmidt product $\ip{C}{B}=\Tr C^*B$. For $S>0$, let $\LL_S,\RR_S$ denote left and right multiplication by $S$. They are commuting positive definite operators. Put
+\[
+ \DD_S=D(\LL_S,\RR_S),\qquad
+ \HH_1(S)=\LL_S^{2b}\DD_S,\qquad
+ \HH_2(S)=\RR_S^{2b}\DD_S .
+\]
+In an eigenbasis of $S$, these multiply entry $ij$ by $D(x,y),\,y f(x/y),\,y h(x/y)$ respectively, where $x=S_{ii}$ and $y=S_{jj}$.
+
+\begin{lemma}[Scalar kernel]\label{kernel}
+Fix $z>0$. For $s,u>0$ let $\ell_{s,u}(w)=A w^d+B$ interpolate $h$ at $s,u$, matching the derivative if $s=u$. Define
+\[
+ K_z(s,u)=z^b\,\frac{h(z)-\ell_{s,u}(z)}{(s-z)(u-z)}.
+\]
+All values at coincident nodes are defined by continuity. Indeed, with $H(w)=h(w^{1/d})$ the numerator is $(z^d-s^d)(z^d-u^d)H[s^d,u^d,z^d]$. For any finite lists of positive numbers $(s_i)$ and $(u_j)$ the following block matrix is positive semidefinite.
+\begin{equation}\label{kernelstmt}
+ \begin{pmatrix}
+ [-f[s_i,s_k,z]]_{i,k} &[K_z(s_i,u_j)]_{i,j}\\
+ [K_z(s_i,u_j)]_{i,j}^{\mathsf T}&[-h[u_j,u_l,z]]_{j,l}
+ \end{pmatrix}\succeq0 .
+\end{equation}
+\end{lemma}
+The proof occupies Sections \ref{stieltjes} and \ref{contraction}. The role of the interpolation powers $1,w^d$ is that multiplying them by $w^b$ gives $w^b,w^a$.
+
+\begin{lemma}[Two compressions]\label{cost}
+Let $S>0$ and let $E,F$ be isometries into its space with
+\[
+ E^* S^a F=0,\qquad U=E^*SE,\qquad V=F^*SF .
+\]
+For arbitrary square matrices $C,D_0$ on the two initial spaces put
+\[
+ Y=S^b E C E^*+F D_0 F^* S^b .
+\]
+Then
+\begin{equation}\label{costineq}
+ \ip{Y}{\DD_S Y}\le
+ \ip{C}{\HH_1(U)C}+\ip{D_0}{\HH_2(V)D_0}.
+\end{equation}
+The same statement holds with just one of the two terms present.
+\end{lemma}
+
+
+\begin{proof}[Proof of Lemma \ref{cost}]
+Use eigenbases of $U,V$ with eigenvalues $\lambda_i,\mu_j$. Denote the corresponding columns of $E,F$ by $e_i,f_j$. Write $Z=\LL_S\RR_S^{-1}$ and introduce the Hilbert--Schmidt vectors
+\[
+ c_{ij}=C_{ij} e_i e_j^* S^{1/2},\qquad
+ k_{ij}=(D_0)_{ij} f_i f_j^* S^{1/2},
+ \qquad s_{ij}=\lambda_i/\lambda_j,\quad u_{ij}=\mu_i/\mu_j .
+\]
+Use a single index $\alpha$ or $\beta$ for an ordered pair. For $n=0,1$ we have
+\begin{align*}
+ \ip{c_{ij}}{Z^n c_{kl}}&=\delta_{ik}\delta_{jl}\lambda_j s_{ij}^{\,n}|C_{ij}|^2,\\
+ \ip{k_{ij}}{Z^n k_{kl}}&=\delta_{ik}\delta_{jl}\mu_j u_{ij}^{\,n}|(D_0)_{ij}|^2.
+\end{align*}
+For $n=a,b$ we also have
+\[
+ \ip{c_{ij}}{Z^n k_{kl}}
+ =\overline{C_{ij}}(D_0)_{kl}(e_i^* S^n f_k)(f_l^* S^{1-n}e_j)=0.
+\]
+One of the last two factors vanishes by $E^*S^aF=0$.
+
+Write $c=\sum_\alpha c_\alpha$ and $k=\sum_\beta k_\beta$. The left side of \eqref{costineq} is
+\begin{equation}\label{expand}
+ \ip{c}{f(Z)c}+\ip{k}{h(Z)k}
+       +2\Re\ip{c}{Z^b h(Z)k}.
+\end{equation}
+Indeed, in coordinates with left and right eigenvalues $x,y$, the cross multiplier before inserting $S^{1/2}$ is $(xy)^bD(x,y)=y(x/y)^b h(x/y)$.
+
+In the first term, for each pair $\alpha,\alpha'$ replace $f$ by its affine interpolant at $s_\alpha,s_{\alpha'}$. By the identities for $n=0,1$ the sum becomes exactly $\ip C{\HH_1(U)C}$. Do the same with $h$ for $k$ to obtain $\ip{D_0}{\HH_2(V)D_0}$. In the mixed term, replacing $h$ by $\ell_{s_\alpha,u_\beta}$ gives zero by the other two identities.
+
+Take the interpolated expression minus \eqref{expand}. On the eigenspace of $Z$ with eigenvalue $z$ and projection $\Pi_z$, the affine interpolant of $f$ at $s,t$ minus $f(z)$ equals $-(s-z)(t-z)f[s,t,z]$, and likewise for $h$. Hence the difference on that eigenspace is the quadratic form of \eqref{kernelstmt} evaluated on the two lists of vectors
+\[
+ \big((s_\alpha-z)\Pi_z c_\alpha\big)_\alpha,\qquad
+ \big(-(u_\beta-z)\Pi_z k_\beta\big)_\beta.
+\]
+The minus sign gives precisely the negative of the mixed term. Summing the nonnegative forms proves \eqref{costineq}.
+\end{proof}
+
+
+\section{A tangent inequality for matrix powers}\label{tangent}
+Define the symmetric scalar function, with the diagonal value taken by continuity,
+\[
+ m(x,y)=x-\frac{x^r}{D(x,y)}
+       =y-\frac{y^r}{D(x,y)}
+       =xy\,\frac{x^{r-1}-y^{r-1}}{x^r-y^r}.
+\]
+For $U>0$ and a fixed Hermitian $A$ put
+\[
+ G_A(U)=\ip{A}{m(\LL_U,\RR_U)A}
+       =\Tr UA^2-\ip{UA}{\HH_1(U)^{-1}(UA)}.
+\]
+The last identity follows entry by entry since $2-2b=r$. By symmetry, the last inner product can also be written $\ip{AU}{\HH_2(U)^{-1}(AU)}$.
+
+\begin{lemma}\label{tangentlemma}
+Let $R(t)=R+tH$ with $R>0$ and $H=H^*$. Put $P(t)=R(t)^r$, $P=P(0)$ and
+\[
+ A=P^{-1/2}P'(0)P^{-1/2},\qquad J=P^{-1/2}P''(0)P^{-1/2}.
+\]
+Then $G_A(U)\le \Tr UJ$ for every $U>0$.
+\end{lemma}
+
+\begin{proof}
+First we show that $G_A$ is concave. For $x>0$ the function $f$ has the representation
+\[
+ f(x)=x+c_d\int_0^\infty \frac{x}{x+t}\,\frac{t^{-d}}{1+t}\,\dd t,
+ \qquad c_d=\frac{\sin(\pi d)}{\pi}.
+\]
+This follows by partial fractions from $f(x)=x+(x-x^{1-d})/(x-1)$.
+The perspective $y f(x/y)$ replaces $x/(x+t)$ by $xy/(x+ty)$.
+For positive operators $X,Y$ the corresponding expression $(Y^{-1}+tX^{-1})^{-1}$ is jointly concave in the positive order. Its quadratic form on $v$ is
+\[
+ \inf_{v=v_1+v_2}\{\ip{v_1}{Yv_1}+t^{-1}\ip{v_2}{Xv_2}\},
+\]
+by completing the square. Taking $X=\LL_U$, $Y=\RR_U$ proves concavity of $\HH_1(U)$ in the positive order. Hence
+\[
+ G_A(U)=\inf_C\{\Tr UA^2-2\Re\ip{C}{UA}+\ip{C}{\HH_1(U)C}\}
+\]
+is concave, and it is homogeneous of degree one.
+
+At $R$, the derivative of $G_A$ with $A$ held fixed is $J$ in the trace pairing. To see this, use a basis with $R=\diag(x_i)$. Differentiating the left and right variables of $m$ gives two equal contributions by Hermiticity and symmetry. Thus
+\begin{align*}
+ (\nabla G_A(R))_{ik}
+ &=2\sum_j \frac{m(x_i,x_j)-m(x_k,x_j)}{x_i-x_k}\,A_{ij}A_{jk}\\
+ &=2\sum_j
+ \frac{x_j^r\,\varphi[x_i,x_j,x_k]}{D(x_i,x_j)D(x_k,x_j)}\,A_{ij}A_{jk}.
+\end{align*}
+The second line uses $m(x,y)=y-y^r/D(x,y)$. The spectral derivative formulas are
+\[
+ P'_{ij}=D(x_i,x_j)H_{ij},\qquad
+ P''_{ik}=2\sum_j\varphi[x_i,x_j,x_k]H_{ij}H_{jk}.
+\]
+Substituting $A_{ij}=P'_{ij}/(x_i x_j)^a$ proves the derivative assertion. These formulas, including the two-variable differentiation above, follow by differentiating the resolvent in the Cauchy integral formula, separately in each variable. Repeated eigenvalues use continuous limits. The supporting plane at $R$ gives
+$G_A(U)\le G_A(R)+\Tr (U-R)J=\Tr UJ$ by homogeneity.
+\end{proof}
+
+\section{The second derivative of the triangular norm}\label{hessian}
+\begin{proof}[Proof of Theorem \ref{conv}, assuming Lemma \ref{kernel}]
+Take affine positive definite paths $R(t),T(t)$ near $t=0$. Set $P(t)=R(t)^r$, $Q(t)=T(t)^r$ and suppress $t=0$ in the notation. Define
+\[
+ Z_0=\tri{P^{1/2}}M{Q^{1/2}}=W X^{1/2},\qquad X=Z_0^*Z_0,\qquad S=X^p ,
+\]
+where $W$ is unitary. Let $I_1,I_2$ be the two coordinate injections, and set
+\[
+ E=W^*I_1,\quad F=I_2,\quad U=E^*SE,\quad V=F^*SF .
+\]
+The zero corner gives $E^*S^aF=I_1^* Z_0 I_2=0$. We also have
+\[
+ X^{1/2}E=I_1P^{1/2},\qquad X^{1/2}F=W^*I_2Q^{1/2}.
+\]
+Let $A_0,J_P$ be the normalized first and second derivatives of $P$ as in Lemma \ref{tangentlemma}, and define $B_0,J_Q$ similarly for $Q$. Write
+\[
+ A=EA_0E^*,\quad B=FB_0F^*,\qquad H_0=S^aA+BS^a .
+\]
+We claim that the second derivative of $\Phi=\Phi_M(R(t),T(t))$ satisfies
+\begin{equation}\label{hess}
+ \frac{\Phi''(0)}p=
+ \Tr U(J_P-A_0^2)+\Tr V(J_Q-B_0^2)
+      +\ip{H_0}{\DD_S^{-1}H_0}.
+\end{equation}
+
+
+\textit{Verification of \eqref{hess}.}
+With $Q$ fixed, the change in $X$ is $I_1(P(t)-P)I_1^*$. In particular $X'=X^{1/2}AX^{1/2}$. Differentiating $\Tr X^p$ twice and dividing by $p$ gives $\Tr UJ_P$ plus the sum over entries $ij$ of $|A_{ij}|^2$ times
+\[
+ (xy)^r\frac{x^{1-r}-y^{1-r}}{x^r-y^r}
+   =\frac{x^r}{D(x,y)}-x ,
+ \qquad x=S_{ii},\quad y=S_{jj},
+\]
+in an eigenbasis of $S$. This proves the pure $P$ terms. For $Q$, apply the same calculation to $Z_0Z_0^*$ using the fixed unitary $W$ at the base point to identify the eigenbases. The symmetric coefficient is also $y^r/D(x,y)-y$, yielding the pure $Q$ terms.
+
+For the mixed derivative, we may use the lower-right factor
+\[
+ Q^{1/2}\big(Q^{-1/2}Q(t)Q^{-1/2}\big)^{1/2}
+\]
+in place of $Q(t)^{1/2}$ since its product with its adjoint is $Q(t)$, leaving the left Gram matrix unchanged. The resulting $Q$ variation has $Z_0'=Z_0B/2$ and $X'=(XB+BX)/2$. Differentiate the first $P$ derivative divided by $p$, namely $\Tr X^{p-1} I_1 P'I_1^*$. The coefficient of $\overline{A_{ij}}B_{ij}$ in the mixed derivative is
+\[
+ (xy)^a\frac{x^r+y^r}{2}\frac{x^{1-r}-y^{1-r}}{x^r-y^r}
+  =\frac{(xy)^a}{D(x,y)}-\frac{x^b y^a+x^a y^b}{2}.
+\]
+After summation, the last two monomials give traces of $S^bAS^aB$ and $S^bBS^aA$. Both vanish since $AS^aB=BS^aA=0$. The mixed derivative enters twice, giving exactly the cross term of \eqref{hess}.
+
+\textit{Sign of the Hessian.}
+For any $Y$, completing the square gives
+\[
+ \ip{H_0}{\DD_S^{-1}H_0}\ge 2\Re\ip{Y}{H_0}-\ip{Y}{\DD_S Y}.
+\]
+Choose $Y=S^bECE^*+FD_0 F^* S^b$. The two mixed pairings vanish by $E^*S^a F=0$, and
+$\ip{Y}{H_0}=\ip{C}{UA_0}+\ip{D_0}{B_0 V}$.
+Bound the cost by Lemma \ref{cost} and optimize independently over $C,D_0$. This yields
+\[
+ \ip{H_0}{\DD_S^{-1}H_0}
+ \ge \Tr U A_0^2-G_{A_0}(U)+\Tr V B_0^2-G_{B_0}(V).
+\]
+Substituting into \eqref{hess} and applying Lemma \ref{tangentlemma} twice proves
+\[
+ \Phi''(0)/p\ \ge\ \Tr UJ_P-G_{A_0}(U)+\Tr VJ_Q-G_{B_0}(V)\ \ge\ 0 .
+\]
+This proves convexity in the interior. Adding $\varepsilon I$ to both arguments and passing to the limit proves it on the closed cone.
+\end{proof}
+
+
+\section{The scalar kernel as a double integral}\label{stieltjes}
+We now prove Lemma \ref{kernel}. Write $\theta=\pi d$, $c_d=\sin\theta/\pi$, and set
+\[
+ \delta_z(t)=(1+t)(z+t),\qquad
+ w_f(t)=\frac{c_d t^{1-d}}{\delta_z(t)},\qquad
+ w_h(t)=\frac{c_d t^{1+d}}{\delta_z(t)}.
+\]
+The integral for $f$ in Section \ref{tangent} and its counterpart
+$h(s)=1+c_d\int_0^\infty \frac{s}{s+t}\frac{t^d}{1+t}\,\dd t$
+give the diagonal kernels
+\begin{equation}\label{diagint}
+ -j[s,u,z]=\int_0^\infty\frac{w_j(t)}{(s+t)(u+t)}\,\dd t,\qquad j=f,h .
+\end{equation}
+For $t,v>0$ let $\tau=t^d$, $\nu=v^d$, $\zeta=z^d$. Define a symmetric, possibly signed, density
+\begin{equation}\label{density}
+ \rho(t,v)=\frac{z^b c_d^2\,\tau\nu}{\delta_z(t)\delta_z(v)}
+ \frac{t-v}{\tau-\nu}
+ \frac{(1+\zeta)(\tau+\nu)-2\cos\theta\,(\tau\nu+\zeta)}
+      {(\tau-\nu)^2+4\tau\nu\sin^2\theta}.
+\end{equation}
+At $t=v$ take the continuous value. We will use
+\begin{align}
+ K_z(s,u)&=\int_0^\infty\!\int_0^\infty
+ \frac{\rho(t,v)}{(s+t)(u+v)}\,\dd v\,\dd t,\label{double}\\
+ \int_0^\infty\rho(t,v)\,\frac{\dd v}{v}
+   &=z^{-b}w_f(t),\qquad
+ \int_0^\infty\rho(t,v)\,\dd v=z^b\,w_h(t)/t .\label{marg}
+\end{align}
+
+\textit{Derivation.}
+For a function $J$ analytic on the slit plane $\mathbb C\setminus(-\infty,0]$, real on the positive axis, bounded at zero and $O(1/w)$ at infinity, the keyhole contour gives
+\[
+ J(s)=\int_0^\infty\frac{-\Im J(-t+i0)}{\pi(s+t)}\,\dd t
+\]
+when the boundary values are continuous on both open banks, as below. Use the principal power in every occurrence of $w^d$.
+
+Set $g(w)=(w^d-1)/(w-1)$, so $h(w)=w^d+g(w)$. In $K_z$ the interpolant removes the $w^d$ term exactly. In the variable $s$, its numerator divided by $z^b$ is
+\[
+ g(z)-g(u)-(\zeta-u^d)\frac{g(s)-g(u)}{s^d-u^d}.
+\]
+There is no pole at $s=u$ or $s=z$, by interpolation and injectivity of the power on the slit plane. For fixed $u>0$ the kernel is bounded at zero and decays as $O(1/s)$. Using $(-t+i0)^d=e^{i\theta}\tau$ in this formula yields
+\begin{equation}\label{single}
+ J_t(u):=-\frac{\Im K_z(-t+i0,u)}{\pi}
+ =\frac{z^b c_d\tau}{\delta_z(t)}
+ \frac{(u+t)g(u)}{(u^d-e^{i\theta}\tau)(u^d-e^{-i\theta}\tau)}
+ \frac{u^d-\zeta}{u-z}.
+\end{equation}
+
+
+For fixed $t>0$, $J_t$ is analytic on the slit plane. The factor $u+t$ cancels the simple zero of the denominator on each bank at $-t$. The function is bounded at zero and $O(1/u)$ at infinity. Applying the contour formula again gives
+\[
+ J_t(u)=\int_0^\infty\frac{\rho(t,v)}{u+v}\,\dd v .
+\]
+Indeed, with $\eta=e^{i\theta}$ one uses
+\[
+ -\Im\frac{(\eta\nu-1)(\eta\nu-\zeta)}
+ {(\eta\nu-\eta\tau)(\eta\nu-\bar\eta\tau)}
+ =\frac{\nu\sin\theta\big[(1+\zeta)(\tau+\nu)-2\cos\theta(\tau\nu+\zeta)\big]}
+ {(\tau-\nu)\big[(\tau-\nu)^2+4\tau\nu\sin^2\theta\big]} .
+\]
+Substitution into the first contour formula proves \eqref{double}. Taking $J_t(0)$ and $\lim_{u\to\infty}uJ_t(u)$ in \eqref{single} gives \eqref{marg}. For fixed $t$, $\rho(t,v)=O(v^d)$ at zero and $O(v^{-1-d})$ at infinity, justifying both limits. All interpolation coincidences follow by continuous extension.
+
+For $d\ge 1/2$ the density is nonnegative, so the iterated integrals in \eqref{double} can be interchanged. For $0<d<1/2$ absolute convergence follows, on $0<v\le t$, from
+\[
+ |\rho(t,v)|\le C_{d,z}\,
+ t^{1-2d}(1+t)^{d-2}v^d(1+v)^{d-2},
+\]
+and on the other half by symmetry. To see this bound use
+$(t-v)/(\tau-\nu)\le t^{1-d}/d$ and
+$(\tau-\nu)^2+4\tau\nu\sin^2\theta\ge \sin^2\theta\,(\tau+\nu)^2$.
+
+\section{The integral operator is a contraction}\label{contraction}
+By \eqref{diagint} and \eqref{double}, it suffices to prove that the integral operator with kernel
+\[
+ \KK(t,v)=\frac{\rho(t,v)}{\sqrt{w_f(t)w_h(v)}}
+\]
+has norm at most one from $L^2(\dd v)$ to $L^2(\dd t)$ on $(0,\infty)$. Indeed the two diagonal forms in \eqref{kernelstmt} are squared norms of linear combinations of $\sqrt{w_f(t)}/(s_i+t)$ and $\sqrt{w_h(v)}/(u_j+v)$. The mixed form is their pairing through $\KK$. The contraction bound and $2xy\le x^2+y^2$ prove positivity for all complex coefficients.
+
+The marginal identities read
+\begin{equation}\label{schur}
+ \KK\big(\sqrt{w_h(v)}/v\big)=z^{-b}\sqrt{w_f(t)},\qquad
+ \KK^*\big(\sqrt{w_f(t)}\big)=z^b\sqrt{w_h(v)}/v.
+\end{equation}
+When $d\ge1/2$, $\KK$ is entrywise nonnegative and the weighted Schur test gives the claim. In detail, for a nonnegative kernel $J$ with $Jg=f$ and $J^*f=g$ for strictly positive weights, Cauchy--Schwarz gives $|Ju|^2\le fJ(|u|^2/g)$. Integration gives $\nn{Ju}_2\le\nn u_2$. We first apply the argument to bounded inputs supported on compact subsets of the open half-line and then extend by density. Here take $g=z^b\sqrt{w_h(v)}/v$ and $f=\sqrt{w_f(t)}$.
+
+
+\subsection*{Removing the sign change for $0<d<1/2$}
+Write $z=e^{2\lambda}$ and put $t=e^{\lambda+x}$, $v=e^{\lambda-y}$. These logarithmic changes of variable, with the square roots of the Jacobians, are unitary. In the resulting kernel on $\mathbb R^2$ set
+\[
+ l=\frac{x+y}{2},\quad m=\frac{x-y}{2},\quad
+ D_x=\cosh x+\cosh\lambda,\quad W=\cosh(d\lambda),\quad C=\cos(\pi d).
+\]
+Define the positive even function, by continuity at zero,
+\[
+ F(l)=\frac{\sinh l}{\sinh(dl)\big(\sinh^2(dl)+\sin^2(\pi d)\big)} .
+\]
+Substitution in \eqref{density} gives the symmetric real kernel
+\begin{equation}\label{logk}
+ \TT(x,y)=\sqrt{tv}\,\KK(t,v)
+ =\frac{c_d\, e^{dl}F(l)}{2\sqrt{D_xD_y}}
+       \big[W\cosh(dl)-C\cosh(dm)\big].
+\end{equation}
+For example $\delta_z(t)=2e^\lambda tD_x$ and
+$\tau\nu/[(\tau-\nu)^2+4\tau\nu\sin^2\theta]
+=1/[4(\sinh^2(dl)+\sin^2\theta)]$.
+The two rescaled weights in \eqref{schur} become the same function up to a common constant. Explicitly
+\[
+ \TT\psi=\psi,\qquad \psi(x)=\frac{e^{b x}}{\sqrt{D_x}} .
+\]
+
+\textit{Monotonicity.} We claim that $F(l)\cosh(dl)$ is nondecreasing for $l\ge0$. Let $P_\alpha(l)=1+l^2/(\pi\alpha)^2$. Euler's products give
+\begin{equation}\label{euler}
+ \frac{F(l)\cosh(dl)}{F(0)}
+ =\prod_{k=1}^{\infty}
+ \frac{P_{(k-1/2)/d}(l)\,P_{2k}(l)\,P_{2k+1}(l)}
+      {P_{k/d-1}(l)\,P_{k/d}(l)\,P_{k/d+1}(l)} .
+\end{equation}
+Indeed $\sinh l/l$ contributes the factors indexed by positive integers, and $\cosh(dl)$ those indexed by $(k-1/2)/d$. The denominator $\sinh(dl)/(dl)$ gives indices $k/d$. The product
+\[
+ \frac{\sinh(dl+i\pi d)\sinh(dl-i\pi d)}{\sin^2(\pi d)}
+ =P_1(l)\prod_{k\ge1}P_{k/d-1}(l)P_{k/d+1}(l)
+\]
+accounts for the remaining denominator and cancels the factor $P_1$ in the numerator. All products converge locally uniformly. Since $d\le1/2$,
+\[
+ (k-\tfrac12)/d\le k/d-1,\qquad
+ 2k\le k/d,\qquad 2k+1\le k/d+1 .
+\]
+Each numerator factor in \eqref{euler} divided by its paired denominator factor is therefore nondecreasing on the positive half-line. This proves the claim.
+
+
+\textit{Pairing opposite coordinates.}
+Identify $L^2(\mathbb R)$ with $L^2((0,\infty),\mathbb C^2)$ by grouping $x,-x$. For $x,y>0$ write
+\[
+ X=\cosh(dl),\quad Y=\cosh(dm),\qquad
+ A=F(l)(WX-CY),\quad B=F(m)(WY-CX).
+\]
+Apart from the common positive factor $c_d/(2\sqrt{D_xD_y})$, the matrix of \eqref{logk} in these pairs is
+\[
+ \begin{pmatrix}
+ e^{dl}A&e^{dm}B\\ e^{-dm}B&e^{-dl}A
+ \end{pmatrix}.
+\]
+Conjugation by the fixed orthogonal matrix $2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ transforms this matrix into
+\begin{equation}\label{had}
+ \begin{pmatrix}
+ AX+BY&A\sinh(dl)-B\sinh(dm)\\
+ A\sinh(dl)+B\sinh(dm)&AX-BY
+ \end{pmatrix}.
+\end{equation}
+We show directly that all entries are nonnegative. Since $l\ge|m|$ and $W\ge1>C>0$, we have $X\ge Y$ and
+\[
+ WX-CY\ge |WY-CX|.
+\]
+In fact the sum and difference of the two expressions inside this comparison are $(W-C)(X+Y)$ and $(W+C)(X-Y)$. By \eqref{euler}, $XF(l)\ge YF(m)$, so $AX\ge |B|Y$. Multiplying by $\tanh(dl)\ge|\tanh(dm)|$ yields
+$A\sinh(dl)\ge |B\sinh(dm)|$ as well. This proves the entrywise assertion in \eqref{had}.
+
+The same unitary change sends $\psi$ to
+\[
+ \frac{\sqrt2}{\sqrt{D_x}}
+ \binom{\cosh(bx)}{\sinh(bx)},\qquad x>0.
+\]
+Both components are strictly positive. The transformed kernel is self-adjoint, has nonnegative entries and fixes this vector function. Applying the weighted Schur test on the half-line with two components proves that its norm is at most one.
+
+Thus \eqref{kernelstmt} holds throughout $0<d<1$. This finishes the scalar kernel lemma, the convexity theorem and the triangular compression inequality. \hfill$\square$
+
+
+
+\section{Equality for nonzero blocks}\label{sec:equality}
+\begin{proposition}\label{equality}
+For $1<q<2$ and $L,M,N$ all nonzero, equality in \eqref{eq:block} holds precisely when
+\[
+ \frac{L^*L}{\nn L_q^2}=\frac{M^*M}{\nn M_q^2},
+ \qquad
+ \frac{NN^*}{\nn N_q^2}=\frac{MM^*}{\nn M_q^2}.
+\]
+\end{proposition}
+\begin{proof}
+We first record the strictness needed in the averaging step. For $d\ge1/2$ the kernel $\KK$ is strictly positive almost everywhere. For $d<1/2$ the same is true of every entry of \eqref{had} with its positive prefactor, since $l>|m|$ for $x,y>0$ and $WX-CY>|WY-CX|$. In either representation equality in the Schur norm bound requires the input to be a constant multiple of the positive input weight. Indeed, equality in the pointwise Cauchy--Schwarz inequality used in Section \ref{contraction} forces the ratio to that weight to be constant almost everywhere.
+
+In the original coordinates the input weight is proportional to $\sqrt{w_h(v)}/v$. A combination of $\sqrt{w_h(v)}/(u_j+v)$ with $u_j>0$ cannot be a nonzero multiple of it, as is seen by dividing by $\sqrt{w_h(v)}$ and letting $v\downarrow0$. Hence the form in \eqref{kernelstmt} vanishes only when both combinations in \eqref{diagint} vanish. By partial fractions, coefficients must sum to zero within every group of identical nodes on each side. This also applies to vector coefficients, coordinate by coordinate.
+
+Suppose now that $R,T,M$ are strictly positive diagonal matrices. Each index $i$ gives a two-dimensional space reducing $S$, with two distinct eigenvalues. Both $e_i$ and $f_i$ from Lemma \ref{cost} have nonzero components in both eigenspaces, because the left and right Gram matrices of the scalar triangle both have nonzero off-diagonal entries. Here we use the coordinate bases of $U,V$, which are diagonal. Each pair $ij$ gives a different orthogonal matrix subspace preserved by $\Pi_z$. Thus equality in \eqref{costineq} requires
+\[
+ (s_{ij}-z)\Pi_z c_{ij}=(u_{ij}-z)\Pi_z k_{ij}=0
+ \qquad\text{for every }i,j,z .
+\]
+A nonzero $c_{ij}$ or $k_{ij}$ has at least two distinct eigenvalue ratios in its support. Hence $C=D_0=0$. The optimizers in Section \ref{hessian} are $\HH_1(U)^{-1}(UA_0)$ and $\HH_2(V)^{-1}(B_0V)$. They cannot both vanish for a nonzero direction, since $D(x,y)>0$. The Hessian of $\Phi_M$ is therefore positive definite at every such diagonal pair.
+
+For $y>0$, let $v=(x/y,z/y)$ and $w=(\dot x,\dot z)-\dot y\,v$. Along the line with velocity $(\dot x,\dot y,\dot z)$, the scalar perspective satisfies
+\[
+ g''=\frac1y\,\mathrm{D}^2\Phi_{[1]}(v)[w,w].
+\]
+At an interior point this is positive in every direction transverse to the ray through $(x,y,z)$. Its supporting plane there touches only that ray, even on the boundary, by convexity along segments. Equality in the scalar sum in Section~\ref{sec:between} forces each triple $(R_{ii},M_{ii}^q,T_{ii})$ to be proportional to the total triple. On $\ker M$, the zero diagonals of $R,T$ force their rows and columns to vanish. On the remaining support the averaged pair is strictly positive diagonal. Equality in the sign average forces every pair in the average to equal its mean, again by strictness of the supporting plane at that mean. Thus $R,T$ are proportional to $M^q$ in this gauge. This is exactly the stated criterion, which conversely gives a tensor product with a common diagonal factor.
+\end{proof}
 
 \section{Discussion}\label{sec:discussion}
 
-\emph{Below one half.} For each $0<p<1/2$, nonadditivity occurs for two copies of a qubit-to-qubit channel.
+Theorems~\ref{thm:strong} and~\ref{thm:block} establish the intermediate-order result with an arbitrary finite-dimensional partner. In particular, $1/2$ is included in the range of universal strong additivity for qubit channels. For $0<p<1/2$, we record the existence of two-copy qubit counterexamples without giving their construction here. Channels with a pure output remain strongly additive in this range by Proposition~\ref{prop:pure}.
 
-\emph{Between one half and one.} Strong additivity with an arbitrary partner remains open. Theorem~\ref{thm:conditional} reduces it to Conjecture~\ref{conj:block} for triples in a common two-dimensional matrix space. For unrestricted triples the conjecture is the triangular case of the lower comparison in Audenaert's norm compression conjecture \cite{Aud08}; see also \cite{KK06}. The first missing square-block case here is size two. A proof of that case would establish all qubit pairs by Theorem~\ref{thm:pairs}. A proof for size four would cover every partner of output dimension at most four, including the tensor-cube application in Corollary~\ref{cor:powers}. In random tests and local optimizations we found no violation of \eqref{eq:block} or of tensor-cube additivity for random qubit channels. Yang and Gour prove local stability for products of full-rank local minimizers in this range \cite{YG26}.
+The proof uses the zero corner twice. It produces the orthogonality relation $E^* S^a F=0$ needed for the two mixed moments in Lemma~\ref{cost}, and it removes the mixed monomials from the Hessian in Section~\ref{hessian}. For a general two-by-two block matrix this relation need not hold. The unrestricted comparison for $2\times N$ blocks in Audenaert's conjecture is a separate question.
 
 \emph{Beyond qubit channels.} Our splitting argument uses that both the input and the output of $\cA$ are qubits. For a channel with qubit output and larger input, it only covers inputs of Schmidt rank at most two. For a channel with qubit input and larger output, the environment subspaces in Lemma~\ref{lem:split} can have dimension larger than two.
 
 \section*{AI usage}
-AI assistants (Claude, Anthropic) were used to check the proofs, to run the numerical checks discussed above, and to help draft the text.
+Claude (Anthropic) assisted with the original draft, proof checking and numerical tests. ChatGPT (OpenAI) assisted with deriving and checking the triangular compression argument and revising the manuscript.
 
 \begin{thebibliography}{99}
 
@@ -473,3 +782,4 @@ C.~King and M.~Nathanson, ``New trace norm inequalities for $2\times2$ blocks of
 \end{thebibliography}
 
 \end{document}
+

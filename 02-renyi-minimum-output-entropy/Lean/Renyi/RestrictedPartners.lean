@@ -4,9 +4,9 @@ import Renyi.RatioMinimum
 import Renyi.SchattenDifferential
 import Renyi.SmallEnvironment
 
-/-! The reduction to a single square-block compression statement in Section 5.
-For qubit-output partners the only extra hypothesis is the explicit inequality
-for three complex two-by-two blocks. -/
+/-! The variational reduction from rectangular to square blocks.
+`Renyi.JointAdditivity` supplies the square comparison from joint convexity
+and applies it at the output dimension of an arbitrary partner. -/
 noncomputable section
 namespace Renyi.RestrictedPartners
 open Matrix RenyiChannels Renyi.HalfOrder Renyi.BoundedCompression Renyi.SmallPartners
@@ -26,7 +26,7 @@ theorem weighted_witness {p : ℝ} (hp : 1/2 < p) (hp' : p < 1)
     (SchattenDifferential.hasMassDerivative hp _) (SchattenDifferential.hasMassDerivative hp _)
   exact ⟨A,B,C,hn,h.2⟩
 
-/-- Theorems 5.7 and 5.8: only the size-d square inequality is assumed. -/
+/-- The size-d square inequality suffices when one middle dimension is at most d. -/
 theorem lower_compression_of_square {p : ℝ} (hp : 1/2 < p) (hp' : p < 1) {d : ℕ}
     (sq : SquareLower p d) {r s t u : Type*} [Fintype r] [Fintype s] [Fintype t] [Fintype u]
     [DecidableEq r] [DecidableEq s] [DecidableEq t] [DecidableEq u]
@@ -43,7 +43,7 @@ theorem additive_with_bounded_partner {J P : Basis} {p : ℝ} (hp : 1/2 < p) (hp
   SmallPartners.additive_with_bounded_partner (by linarith) hp' C D sq hd
     (fun _ _ => weighted_witness hp hp' _ _ _ _)
 
-/-- Theorem 1.2 for pairs of qubit channels, with (I2) as the sole analytic premise. -/
+/-- Specialization to two qubit channels using Theorem 1.2 in square size two. -/
 theorem qubit_pair_additive_of_two_by_two {p : ℝ} (hp : 1/2 < p) (hp' : p < 1)
     (C D : Channel Qubit Qubit) (I2 : SquareLower p 2) :
     minEntropy p (C.tensor D) = minEntropy p C + minEntropy p D :=

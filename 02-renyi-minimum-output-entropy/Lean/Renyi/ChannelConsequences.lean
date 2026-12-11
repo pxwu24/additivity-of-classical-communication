@@ -398,7 +398,7 @@ theorem Basis.dim_copies (O : Basis) (n : ℕ) : (O.copies n).dim = O.dim ^ (n+1
   | zero => simp [Basis.copies]
   | succ n ih => simpa only [Basis.copies, Basis.dim_prod, ih] using (pow_succ' O.dim (n+1)).symm
 
-/-- Corollary 5.9's induction, conditional on Proposition 5.8's channel estimate
+/-- The induction used for Corollary 4.2, given the two-channel identity
 for every partner of output dimension at most 2^(N+1). All powers through
 N+2 copies are covered in positive indexing. -/
 theorem minEntropy_tensor_powers {I O : Basis} (p : ℝ) (C : Channel I O)

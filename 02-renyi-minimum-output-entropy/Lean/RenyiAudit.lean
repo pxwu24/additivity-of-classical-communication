@@ -753,3 +753,39 @@ run_cmd do
 #print axioms Renyi.VonNeumann.exists_minimumOutputVonNeumannBits
 #print axioms Renyi.VonNeumann.minimumOutputVonNeumannBits_add_of_pureInputBound
 #print axioms Renyi.VonNeumann.qubit_minimumOutputVonNeumannBits_stronglyAdditive
+
+/-! Triangular compression, sharpness and the intermediate-order channel results. -/
+#print axioms Renyi.DiagonalMoments.gram_triangle
+#print axioms Renyi.DiagonalMoments.mass_bi
+#print axioms Renyi.TriangularNormalForm.normal_form
+#print axioms Renyi.OuterPinching.simultaneous_pinching
+#print axioms Renyi.OuterPinching.trace_bound
+#print axioms Renyi.OuterPinching.scalar_cont
+#print axioms Renyi.OuterPinching.scalar_hom
+#print axioms Renyi.ScalarPerspective.sum_bound
+#print axioms Renyi.OuterPinching.scalar_slice
+#print axioms Renyi.OuterPinching.compression_of_joint
+#print axioms Renyi.OuterPinching.compression_of_inputs
+#print axioms Renyi.KernelContraction.schur_pairing
+#print axioms Renyi.KernelContraction.profile_cosh_mono
+#print axioms Renyi.KernelContraction.hadamard_identity
+#print axioms Renyi.KernelContraction.schur_rotated
+#print axioms Renyi.StieltjesKernel.first_jump
+#print axioms Renyi.StieltjesKernel.second_jump
+#print axioms Renyi.StieltjesKernel.kernel_of_stieltjes
+#print axioms Renyi.KernelToCost.all_kernelPSD
+#print axioms Renyi.TwoCompressions.two_compressions
+#print axioms Renyi.TriangularHessian.gram_sum
+#print axioms Renyi.TriangularHessian.TangentLine.trial_concave_of_integral
+#print axioms Renyi.TwoCompressions.CompressionPoint.raw_nonneg
+#print axioms Renyi.TwoCompressions.convexOn_of_stieltjes
+#print axioms Renyi.TwoCompressions.pairPhi_continuousOn
+#print axioms Renyi.TwoCompressions.convexOn_psdPairs_of_pdPairs
+#print axioms Renyi.TwoCompressions.jointConvexity_of_inputs
+#print axioms Renyi.OuterPinching.compression_sharp
+
+#print axioms Renyi.JointAdditivity.square_of_joint
+#print axioms Renyi.JointAdditivity.strong_additivity_of_joint
+#print axioms Renyi.JointAdditivity.rectangular_of_inputs
+#print axioms Renyi.JointAdditivity.strong_additivity_of_inputs
+#print axioms Renyi.JointAdditivity.tensor_powers_of_inputs
