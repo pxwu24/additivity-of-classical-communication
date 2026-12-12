@@ -2,7 +2,7 @@
 
 **Part 2 of this repository.** Part 1 introduces a Schur-weighted block entropy inequality and uses it to show that entangled inputs do not increase the classical capacity of phase-covariant channels or qubit channels. [Part 1](../01-classical-communication/README.md) · [arXiv:2610.40585](https://arxiv.org/abs/2610.40585)
 
-Here we ask the corresponding question for the **minimum output Rényi entropy at every order**. One of the two channels is a qubit-to-qubit channel $\mathcal A:\mathbb M_2\to\mathbb M_2$. [Manuscript (PDF)](manuscript/qubit_renyi_additivity.pdf) · [LaTeX source](manuscript/qubit_renyi_additivity.tex) · [CMS slides](presentation/classical_capacity_CMS_2026.pdf) · [PowerPoint](presentation/classical_capacity_CMS_2026.pptx) · [Lean verification](Lean/verification.md)
+Here we ask the corresponding question for the **minimum output Rényi entropy at every order**. One of the two channels is a qubit-to-qubit channel $\mathcal A:\mathbb M_2\to\mathbb M_2$. [Manuscript (PDF)](manuscript/qubit_renyi_additivity.pdf) · [LaTeX source](manuscript/qubit_renyi_additivity.tex) · [Lean verification](Lean/verification.md)
 
 ## The question
 
@@ -87,7 +87,6 @@ For a qubit depolarizing channel $D_\lambda(\rho)=\lambda\rho+(1-\lambda)I/2$, L
 | Folder | Contents |
 | --- | --- |
 | [manuscript](manuscript/) | Manuscript PDF and LaTeX source. To rebuild the PDF, run `pdflatex qubit_renyi_additivity.tex` from this folder until the references stabilize. |
-| [presentation](presentation/) | CMS 2026 talk in PDF and editable PowerPoint formats. Slides 7–9 cover the Rényi question, the qubit threshold and the two directions of triangular compression. |
 | [Lean](Lean/) | Proofs, dependency versions, build configuration, and axiom audit. |
 
 ## How to cite
