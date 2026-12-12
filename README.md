@@ -17,6 +17,4 @@ Project 2 proves **strong additivity for every qubit-to-qubit channel** at $p=0$
 
 [Results by order](02-renyi-minimum-output-entropy/README.md#results) · [Manuscript with the triangular compression proof](02-renyi-minimum-output-entropy/manuscript/qubit_renyi_additivity.pdf) · [Lean proof and remaining analytic hypotheses](02-renyi-minimum-output-entropy/Lean/verification.md#intermediate-orders)
 
-## CMS 2026 presentation
 
-The [slides (PDF)](02-renyi-minimum-output-entropy/presentation/classical_capacity_CMS_2026.pdf) and [editable PowerPoint](02-renyi-minimum-output-entropy/presentation/classical_capacity_CMS_2026.pptx) cover both projects. Slides 8–9 give the Rényi threshold and the two block inequalities.
