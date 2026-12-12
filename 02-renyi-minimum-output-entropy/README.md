@@ -31,7 +31,7 @@ S_p^{\min}(\mathcal A\otimes\mathcal M)
 | $1/2\le p<1$ | Strongly additive | Additive for every number of copies |
 | $1\le p\le\infty$ | Strongly additive | Additive for every number of copies |
 
-**Corollary 4.2.** Taking the remaining copies as the partner and iterating gives
+**Tensor powers.** Taking the remaining copies as the partner and iterating gives Equation (1.3) in the manuscript,
 
 ```math
 S_p^{\min}(\mathcal A^{\otimes n})=n S_p^{\min}(\mathcal A),
@@ -42,26 +42,37 @@ The manuscript records the existence of counterexamples below one half without g
 
 ## Triangular Schatten norm compression
 
-**Theorem 1.2.** Let $1\le q\le 2$. For any compatible rectangular complex matrices $L,M,N$,
+[Audenaert’s Conjecture 1](https://arxiv.org/abs/math/0702186) compares a matrix partitioned into $2\times N$ blocks with the scalar matrix of their Schatten $q$-norms. The qubit proof needs only the **triangular case**, with two block columns and one zero block. For compatible rectangular complex matrices $L,M,N$, write
 
 ```math
-\left\lVert\begin{pmatrix} L & 0 \\ M & N \end{pmatrix}\right\rVert_q
-\ge
-\left\lVert\begin{pmatrix} \lVert L\rVert_q & 0 \\ \lVert M\rVert_q & \lVert N\rVert_q \end{pmatrix}\right\rVert_q .
+Z=\begin{pmatrix}L & 0 \\ M & N\end{pmatrix},
+\qquad
+C_q(Z)=\begin{pmatrix}\lVert L\rVert_q & 0 \\ \lVert M\rVert_q & \lVert N\rVert_q\end{pmatrix}.
 ```
 
-The constant is sharp for every triple of norms. Proposition 11.1 characterizes equality for $1<q<2$ when all three blocks are nonzero. This proves the triangular case of [Audenaert’s Conjecture 1](https://arxiv.org/abs/math/0702186). The general conjecture allows all four blocks to be nonzero.
+| Schatten order | Triangular compression | Proof |
+| --- | --- | --- |
+| $1\le q\le2$ | $\lVert Z\rVert_q\ge\lVert C_q(Z)\rVert_q$ | [Theorem 1.2](manuscript/qubit_renyi_additivity.pdf#page=3), proved in Appendix A |
+| $2\le q\le\infty$ | $\lVert Z\rVert_q\le\lVert C_q(Z)\rVert_q$ | [Fang, Theorem 3](https://arxiv.org/abs/2609.14621) |
 
-**Why joint convexity suffices.** Pad with zeros, diagonalize $M$ by a singular value decomposition and make the two outer blocks positive by polar decomposition. Set $R=L^q$ and $T=N^q$. For fixed $M$, Theorem 5.1 proves joint convexity of
+Fang’s inequality is the $q\ge2$ special case of Audenaert’s conjecture for these triangular matrices. Together the two results settle the triangular case for every $q\ge1$, with equality at $q=2$. The constant is sharp for every triple of block norms. Proposition A.11 characterizes equality for $1<q<2$ when all three blocks are nonzero.
+
+**Why joint convexity suffices.** Pad with zeros, diagonalize $M$ by a singular value decomposition and make the two outer blocks positive by polar decomposition. Set $R=L^q$ and $T=N^q$. For fixed $M$, Theorem A.1 proves joint convexity of
 
 ```math
 \Phi_M(R,T)=\mathrm{Tr}\left|\begin{pmatrix}R^{1/q}&0\\M&T^{1/q}\end{pmatrix}\right|^q
 \qquad (1<q<2).
 ```
 
-Averaging simultaneous conjugations by diagonal sign matrices removes the off-diagonal entries of $R$ and $T$ while preserving their traces. Joint convexity bounds the original moment below by this diagonal one. Applying the scalar case through its homogeneous perspective then combines the diagonal contributions. Sections 6–10 prove the convexity theorem.
+Averaging simultaneous conjugations by diagonal sign matrices removes the off-diagonal entries of $R$ and $T$ while preserving their traces. Joint convexity bounds the original moment below by this diagonal one. Applying the scalar case through its homogeneous perspective then combines the diagonal contributions. Sections A.2–A.4 prove the convexity theorem.
 
-**How it applies to channels.** A pure input has Schmidt rank at most two across the qubit and its partner. Section 3 writes the output as an average of two states $ZZ^*$ with triangular coefficient matrices $Z$. The identity $\mathrm{Tr}[(ZZ^*)^p]=\lVert Z\rVert_{2p}^{2p}$ explains the index $q=2p$. For $1/2\le p<1$, the lower comparison gives the required lower bound on the output moment. For $p>1$, [Fang’s upper comparison](https://arxiv.org/abs/2609.14621) gives an upper bound, and the factor $1/(1-p)$ changes sign. Section 4 treats $p=1,\infty$ by continuity and $p=0$ by rank.
+**Why the inequality reverses.** A pure input has Schmidt rank at most two across the qubit and its partner. Proposition 3.2 writes the joint output as the average of two states, each unitarily equivalent to $ZZ^*$ for a triangular matrix $Z$. The identity
+
+```math
+\mathrm{Tr}[(ZZ^*)^p]=\lVert Z\rVert_{2p}^{2p}
+```
+
+explains the index $q=2p$. Minimizing Rényi entropy means minimizing the output moment for $1/2\le p<1$ and maximizing it for $p>1$, since $1/(1-p)$ changes sign. Theorem 1.2 supplies the lower bound in the first range, and Fang’s theorem supplies the upper bound in the second. Section 3.1 obtains $p=1$ and $p=\infty$ by continuity. Proposition 2.4 treats $p=0$ by rank.
 
 ## Lean verification
 
@@ -76,7 +87,7 @@ For a qubit depolarizing channel $D_\lambda(\rho)=\lambda\rho+(1-\lambda)I/2$, L
 | Folder | Contents |
 | --- | --- |
 | [manuscript](manuscript/) | Manuscript PDF and LaTeX source. To rebuild the PDF, run `pdflatex qubit_renyi_additivity.tex` from this folder until the references stabilize. |
-| [presentation](presentation/) | CMS 2026 talk in PDF and editable PowerPoint formats. Slides 8–9 summarize the result. |
+| [presentation](presentation/) | CMS 2026 talk in PDF and editable PowerPoint formats. Slides 7–9 cover the Rényi question, the qubit threshold and the two directions of triangular compression. |
 | [Lean](Lean/) | Proofs, dependency versions, build configuration, and axiom audit. |
 
 ## How to cite
